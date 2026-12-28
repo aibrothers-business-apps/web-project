@@ -6,15 +6,19 @@ import { supabase } from '@/lib/supabase';
 type Note = {
   id: string;
   title: string;
+  content: string;
+  is_pinned: boolean;
   created_at: string;
 };
 
 export default function HomePage() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [title, setTitle] = useState('');
+  const [content, setContent] = useState('');
   const [search, setSearch] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingTitle, setEditingTitle] = useState('');
+  const [editingContent, setEditingContent] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState('');
@@ -24,6 +28,7 @@ export default function HomePage() {
     const { data, error } = await supabase
       .from('notes')
       .select('*')
+      .order('is_pinned', { ascending: false })
       .order('created_at', { ascending: false });
 
     if (error) {
@@ -38,10 +43,17 @@ export default function HomePage() {
   async function handleAdd(e: React.FormEvent) {
     e.preventDefault();
     const cleanTitle = title.trim();
+    const cleanContent = content.trim();
     if (!cleanTitle || saving) return;
 
     setSaving(true);
-    const { error } = await supabase.from('notes').insert([{ title: cleanTitle }]);
+    const { error } = await supabase.from('notes').insert([
+      {
+        title: cleanTitle,
+        content: cleanContent,
+        is_pinned: false,
+      },
+    ]);
     setSaving(false);
 
     if (error) {
@@ -50,6 +62,7 @@ export default function HomePage() {
     }
 
     setTitle('');
+    setContent('');
     setStatus('Đã thêm ghi chú.');
     await loadNotes();
   }
@@ -57,22 +70,28 @@ export default function HomePage() {
   function startEdit(note: Note) {
     setEditingId(note.id);
     setEditingTitle(note.title);
+    setEditingContent(note.content || '');
     setStatus('');
   }
 
   function cancelEdit() {
     setEditingId(null);
     setEditingTitle('');
+    setEditingContent('');
   }
 
   async function handleUpdate(id: string) {
     const cleanTitle = editingTitle.trim();
+    const cleanContent = editingContent.trim();
     if (!cleanTitle || saving) return;
 
     setSaving(true);
     const { error } = await supabase
       .from('notes')
-      .update({ title: cleanTitle })
+      .update({
+        title: cleanTitle,
+        content: cleanContent,
+      })
       .eq('id', id);
     setSaving(false);
 
@@ -81,9 +100,28 @@ export default function HomePage() {
       return;
     }
 
-    setEditingId(null);
-    setEditingTitle('');
+    cancelEdit();
     setStatus('Đã cập nhật ghi chú.');
+    await loadNotes();
+  }
+
+  async function handleTogglePin(note: Note) {
+    if (saving) return;
+
+    const nextPinned = !note.is_pinned;
+    setSaving(true);
+    const { error } = await supabase
+      .from('notes')
+      .update({ is_pinned: nextPinned })
+      .eq('id', note.id);
+    setSaving(false);
+
+    if (error) {
+      setStatus('Lỗi cập nhật ghim: ' + error.message);
+      return;
+    }
+
+    setStatus(nextPinned ? 'Đã ghim ghi chú lên đầu.' : 'Đã bỏ ghim ghi chú.');
     await loadNotes();
   }
 
@@ -110,29 +148,41 @@ export default function HomePage() {
     loadNotes();
   }, []);
 
-  const filteredNotes = notes.filter((item) =>
-    item.title.toLowerCase().includes(search.trim().toLowerCase())
+  const keyword = search.trim().toLowerCase();
+  const filteredNotes = notes.filter(
+    (item) =>
+      item.title.toLowerCase().includes(keyword) ||
+      (item.content || '').toLowerCase().includes(keyword)
   );
 
   return (
     <main className="mx-auto max-w-2xl p-8 font-sans">
       <h1 className="text-2xl font-bold mb-6">Quản lý ghi chú (Next.js + Supabase)</h1>
 
-      <form onSubmit={handleAdd} className="flex gap-2 mb-4">
+      <form onSubmit={handleAdd} className="space-y-2 mb-4 rounded border p-4">
         <input
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Nhập ghi chú mới..."
-          className="flex-1 rounded border px-3 py-2 text-black"
+          placeholder="Tiêu đề ghi chú..."
+          className="w-full rounded border px-3 py-2 text-black"
         />
-        <button
-          type="submit"
-          disabled={saving}
-          className="rounded bg-black px-4 py-2 text-white hover:opacity-85 disabled:opacity-50"
-        >
-          {saving ? 'Đang lưu...' : 'Thêm'}
-        </button>
+        <textarea
+          value={content}
+          onChange={(e) => setContent(e.target.value)}
+          placeholder="Nội dung chi tiết (tùy chọn)..."
+          rows={3}
+          className="w-full rounded border px-3 py-2 text-black"
+        />
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            disabled={saving}
+            className="rounded bg-black px-4 py-2 text-white hover:opacity-85 disabled:opacity-50"
+          >
+            {saving ? 'Đang lưu...' : 'Thêm ghi chú'}
+          </button>
+        </div>
       </form>
 
       <div className="mb-6">
@@ -140,7 +190,7 @@ export default function HomePage() {
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Tìm nhanh theo từ khóa..."
+          placeholder="Tìm theo tiêu đề hoặc nội dung chi tiết..."
           className="w-full rounded border px-3 py-2 text-black"
         />
       </div>
@@ -155,25 +205,24 @@ export default function HomePage() {
         <ul className="space-y-3">
           {filteredNotes.map((item) => {
             const isEditing = editingId === item.id;
+            const itemClass = item.is_pinned ? 'rounded border p-4 border-amber-500 bg-amber-50/40' : 'rounded border p-4';
             return (
-              <li
-                key={item.id}
-                className="flex items-center justify-between gap-3 rounded border p-3"
-              >
+              <li key={item.id} className={itemClass}>
                 {isEditing ? (
-                  <input
-                    type="text"
-                    value={editingTitle}
-                    onChange={(e) => setEditingTitle(e.target.value)}
-                    className="flex-1 rounded border px-2 py-1 text-black"
-                  />
-                ) : (
-                  <span className="flex-1 break-words">{item.title}</span>
-                )}
-
-                <div className="flex shrink-0 gap-2">
-                  {isEditing ? (
-                    <>
+                  <div className="space-y-2">
+                    <input
+                      type="text"
+                      value={editingTitle}
+                      onChange={(e) => setEditingTitle(e.target.value)}
+                      className="w-full rounded border px-2 py-1 text-black"
+                    />
+                    <textarea
+                      value={editingContent}
+                      onChange={(e) => setEditingContent(e.target.value)}
+                      rows={3}
+                      className="w-full rounded border px-2 py-1 text-black"
+                    />
+                    <div className="flex justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => handleUpdate(item.id)}
@@ -189,9 +238,35 @@ export default function HomePage() {
                       >
                         Hủy
                       </button>
-                    </>
-                  ) : (
-                    <>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        {item.is_pinned && (
+                          <span className="rounded bg-amber-200 px-2 py-0.5 text-xs font-semibold text-amber-950">
+                            Đã ghim
+                          </span>
+                        )}
+                        <h2 className="font-semibold break-words">{item.title}</h2>
+                      </div>
+                      {item.content && (
+                        <p className="mt-1 whitespace-pre-line text-sm text-gray-700 break-words">
+                          {item.content}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="flex shrink-0 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleTogglePin(item)}
+                        disabled={saving}
+                        className="rounded border px-3 py-1 text-sm hover:bg-gray-100 disabled:opacity-50"
+                      >
+                        {item.is_pinned ? 'Bỏ ghim' : 'Ghim'}
+                      </button>
                       <button
                         type="button"
                         onClick={() => startEdit(item)}
@@ -207,9 +282,9 @@ export default function HomePage() {
                       >
                         Xóa
                       </button>
-                    </>
-                  )}
-                </div>
+                    </div>
+                  </div>
+                )}
               </li>
             );
           })}
