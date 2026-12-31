@@ -37,6 +37,8 @@ export default function PlanTab({
     [schemas]
   );
 
+  const accordionLang = lang.toLowerCase() === 'vi' ? 'vi' : 'en';
+
   if (planSchemas.length === 0) {
     return (
       <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
@@ -49,24 +51,38 @@ export default function PlanTab({
 
   return (
     <div className="space-y-3">
-      {planSchemas.map((schema, idx) => (
-        <DataAccordion
-          key={schema.schema_key}
-          schema={schema}
-          records={records.filter(
-            (r) => !r.is_deleted && r.schema_key === schema.schema_key
-          )}
-          lang={lang}
-          canCreate={canCreate}
-          canEdit={canEdit}
-          canDelete={canDelete}
-          defaultOpen={idx === 0}
-          onAdd={onAdd}
-          onView={onView}
-          onEdit={onEdit}
-          onDelete={onDelete}
-        />
-      ))}
+      {planSchemas.map((schema, idx) => {
+        const schemaRecords = records
+          .filter((r) => !r.is_deleted && r.schema_key === schema.schema_key)
+          .map((r) => ({
+            ...r,
+            brand_name: (r as { brand_name?: string }).brand_name ?? '',
+          }));
+
+        return (
+          <DataAccordion
+            key={schema.schema_key}
+            schema={schema}
+            records={schemaRecords as any}
+            lang={accordionLang as any}
+            canCreate={canCreate}
+            canEdit={canEdit}
+            canDelete={canDelete}
+            defaultOpen={idx === 0}
+            onAdd={onAdd}
+            onView={(key: string, data: string[]) => {
+              const found = schemaRecords.find(
+                (r) =>
+                  r.schema_key === key &&
+                  JSON.stringify((r as any).data) === JSON.stringify(data)
+              );
+              onView(schema, (found ?? schemaRecords[0]) as ArRecord);
+            }}
+            onEdit={onEdit}
+            onDelete={(rec: any) => onDelete(schema, rec as ArRecord)}
+          />
+        );
+      })}
     </div>
   );
 }
