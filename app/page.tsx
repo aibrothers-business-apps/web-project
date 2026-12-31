@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useMemo, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
@@ -20,6 +20,7 @@ import AdminBuilder, { DynamicSchema } from '@/components/AdminBuilder';
 import OverviewTab from '@/components/tabs/OverviewTab';
 import DataAccordion from '@/components/shared/DataAccordion';
 import RecordModals from '@/components/modals/RecordModals';
+import ThemeSwitcher from '@/components/ThemeSwitcher';
 
 export default function HomePage() {
   const [lang, setLang] = useState<Lang>('vi');
@@ -531,6 +532,7 @@ export default function HomePage() {
               <span className="text-[10px] text-slate-500">₫</span>
             </div>
 
+            <ThemeSwitcher />
             <div className="flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-bold">
               <button onClick={() => toggleLang('vi')} className={`px-2 py-0.5 rounded ${lang === 'vi' ? 'bg-[#1e3a5f] text-white' : 'text-slate-600'}`}>VI</button>
               <button onClick={() => toggleLang('en')} className={`px-2 py-0.5 rounded ${lang === 'en' ? 'bg-[#1e3a5f] text-white' : 'text-slate-600'}`}>EN</button>
