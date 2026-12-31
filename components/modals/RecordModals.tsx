@@ -61,7 +61,7 @@ export default function RecordModals({
             onSubmit={onSaveRecord}
             className="bg-white rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-xl"
           >
-            <div className="px-5 py-3.5 bg-[var(--brand-primary)] text-white flex justify-between items-center">
+            <div className="px-5 py-3.5 bg-brand text-white flex justify-between items-center">
               <h3 className="font-bold text-sm">{SCHEMAS[modalKey].title[lang]}</h3>
               <button type="button" onClick={() => setModalOpen(false)} className="text-lg">
                 ×
@@ -108,7 +108,7 @@ export default function RecordModals({
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 text-xs bg-[var(--brand-primary)] text-white rounded-lg font-semibold"
+                className="px-5 py-2 text-xs bg-brand text-white rounded-lg font-semibold"
               >
                 {t.save}
               </button>
@@ -121,7 +121,7 @@ export default function RecordModals({
       {viewRec && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-xl">
-            <div className="px-5 py-3.5 bg-[var(--brand-primary)] text-white flex justify-between items-center">
+            <div className="px-5 py-3.5 bg-brand text-white flex justify-between items-center">
               <h3 className="font-bold text-sm">{SCHEMAS[viewRec.key].title[lang]}</h3>
               <button onClick={() => setViewRec(null)} className="text-lg">
                 ×
@@ -148,7 +148,7 @@ export default function RecordModals({
             onSubmit={onAddBrand}
             className="bg-white rounded-2xl w-full max-w-sm overflow-hidden shadow-xl"
           >
-            <div className="px-5 py-3.5 bg-[var(--brand-primary)] text-white flex justify-between items-center">
+            <div className="px-5 py-3.5 bg-brand text-white flex justify-between items-center">
               <h3 className="font-bold text-sm">{t.addBrand}</h3>
               <button type="button" onClick={() => setBrandModalOpen(false)} className="text-lg">
                 ×

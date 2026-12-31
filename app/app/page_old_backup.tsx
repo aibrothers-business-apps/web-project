@@ -526,14 +526,14 @@ export default function HomePage() {
           return (
             <div key={key} className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
               <div className="px-4 py-3 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
-                <button type="button" onClick={() => setOpenKey(isOpen ? '' : key)} className="flex items-center gap-2 font-bold text-sm text-[var(--brand-primary)]">
+                <button type="button" onClick={() => setOpenKey(isOpen ? '' : key)} className="flex items-center gap-2 font-bold text-sm text-brand">
                   <span>{isOpen ? '▾' : '▸'}</span>
                   <span>{sc.title[lang]}</span>
-                  <span className="px-2 py-0.5 text-[10px] rounded-full bg-[var(--brand-primary)]/10">{rows.length}</span>
+                  <span className="px-2 py-0.5 text-[10px] rounded-full bg-brand/10">{rows.length}</span>
                 </button>
                 <div className="flex items-center gap-2">
                   <input value={searchMap[key] || ''} onChange={(e) => setSearchMap({ ...searchMap, [key]: e.target.value })} placeholder={t.search} className="px-2.5 py-1 text-xs border border-slate-300 rounded-lg bg-white w-36" />
-                  {profile?.can_create && <button onClick={() => openAddOrEdit(key)} className="px-2.5 py-1 text-xs font-semibold bg-[var(--brand-primary)] text-white rounded-lg">{t.addRow}</button>}
+                  {profile?.can_create && <button onClick={() => openAddOrEdit(key)} className="px-2.5 py-1 text-xs font-semibold bg-brand text-white rounded-lg">{t.addRow}</button>}
                 </div>
               </div>
               {isOpen && (
@@ -553,7 +553,7 @@ export default function HomePage() {
                           {hdrs.map((h) => <td key={h.idx} className="p-2 border border-slate-200 whitespace-nowrap max-w-[180px] truncate">{r.data[h.idx] || ''}</td>)}
                           <td className="p-2 border border-slate-200 text-center whitespace-nowrap space-x-1">
                             <button onClick={() => setViewRec({ key, data: r.data })} className="px-2 py-0.5 text-[10px] bg-slate-100 border rounded">{t.view}</button>
-                            {profile?.can_edit && <button onClick={() => openAddOrEdit(key, r)} className="px-2 py-0.5 text-[10px] bg-blue-50 text-[var(--brand-primary)] border border-blue-200 rounded">{t.edit}</button>}
+                            {profile?.can_edit && <button onClick={() => openAddOrEdit(key, r)} className="px-2 py-0.5 text-[10px] bg-blue-50 text-brand border border-blue-200 rounded">{t.edit}</button>}
                             {profile?.can_delete && <button onClick={() => handleDeleteRecord(r)} className="px-2 py-0.5 text-[10px] bg-red-50 text-red-600 border border-red-200 rounded">{t.del}</button>}
                           </td>
                         </tr>
@@ -579,18 +579,18 @@ export default function HomePage() {
         <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg border border-slate-200">
           <div className="mb-6 text-center">
             <img src="/logo-ar-biz.png" alt="AR-BIZ" className="mx-auto mb-3 h-14 w-auto object-contain" />
-            <h1 className="text-2xl font-bold text-[var(--brand-primary)]">AR-BIZ</h1>
+            <h1 className="text-2xl font-bold text-brand">AR-BIZ</h1>
             <p className="text-xs text-slate-500 mt-1">Business Management System</p>
           </div>
           {status && <div className="mb-3 rounded-lg bg-red-50 border border-red-200 p-2.5 text-xs text-red-700">{status}</div>}
           <div className="mb-4 grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1">
-            <button type="button" onClick={() => setAuthMode('login')} className={`rounded py-2 text-xs font-bold ${authMode === 'login' ? 'bg-[var(--brand-primary)] text-white' : 'text-slate-600'}`}>Đăng nhập / Login</button>
-            <button type="button" onClick={() => setAuthMode('register')} className={`rounded py-2 text-xs font-bold ${authMode === 'register' ? 'bg-[var(--brand-primary)] text-white' : 'text-slate-600'}`}>Đăng ký / Sign up</button>
+            <button type="button" onClick={() => setAuthMode('login')} className={`rounded py-2 text-xs font-bold ${authMode === 'login' ? 'bg-brand text-white' : 'text-slate-600'}`}>Đăng nhập / Login</button>
+            <button type="button" onClick={() => setAuthMode('register')} className={`rounded py-2 text-xs font-bold ${authMode === 'register' ? 'bg-brand text-white' : 'text-slate-600'}`}>Đăng ký / Sign up</button>
           </div>
           <form onSubmit={handleAuth} className="space-y-3">
             <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            <button type="submit" disabled={authLoading} className="w-full rounded-lg bg-[var(--brand-primary)] py-2.5 text-sm font-semibold text-white">{authLoading ? '...' : authMode === 'login' ? 'Login' : 'Create Account'}</button>
+            <button type="submit" disabled={authLoading} className="w-full rounded-lg bg-brand py-2.5 text-sm font-semibold text-white">{authLoading ? '...' : authMode === 'login' ? 'Login' : 'Create Account'}</button>
           </form>
         </div>
       </main>
@@ -600,15 +600,15 @@ export default function HomePage() {
   const navBtnClass = (k: TabKey) =>
     `w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium border transition ${
       activeTab === k
-        ? 'bg-[var(--brand-primary)] text-white border-[var(--brand-primary)] shadow-sm'
-        : 'bg-white text-slate-700 border-slate-200 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]'
+        ? 'bg-brand text-white border-brand shadow-sm'
+        : 'bg-white text-slate-700 border-slate-200 hover:border-brand hover:text-brand'
     }`;
 
   return (
     <div className="h-screen overflow-hidden flex bg-[#f4f6f9] text-slate-900">
       {/* ==================== SIDEBAR TRÁI ==================== */}
       <aside className="w-64 shrink-0 bg-white border-r border-slate-200 flex flex-col shadow-sm">
-        <div className="h-16 px-4 bg-[var(--brand-primary)] text-white flex items-center gap-3 shrink-0">
+        <div className="h-16 px-4 bg-brand text-white flex items-center gap-3 shrink-0">
           <img src="/logo-ar-biz.png" alt="AR-BIZ" className="w-9 h-9 rounded-lg bg-white p-0.5 object-contain shrink-0" />
           <div className="min-w-0">
             <div className="font-bold text-sm leading-tight truncate">AR-BIZ</div>
@@ -643,7 +643,7 @@ export default function HomePage() {
         <div className="p-3 border-t border-slate-200 bg-slate-50 shrink-0 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <div className="text-xs font-bold text-[var(--brand-primary)] truncate">{profile?.full_name || user.email}</div>
+              <div className="text-xs font-bold text-brand truncate">{profile?.full_name || user.email}</div>
               <div className="text-[10px] text-slate-500 truncate">
                 {profile?.role || '---'} • {[
                   profile?.can_create ? (lang === 'vi' ? 'Nhập' : 'C') : '',
@@ -655,7 +655,7 @@ export default function HomePage() {
             <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-200 text-slate-700 shrink-0">{brandFilter}</span>
           </div>
           <div className="grid grid-cols-2 gap-1.5">
-            <button onClick={() => setActiveTab('admin')} className="py-1.5 px-2 text-[11px] font-semibold text-[var(--brand-primary)] bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg">
+            <button onClick={() => setActiveTab('admin')} className="py-1.5 px-2 text-[11px] font-semibold text-brand bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg">
               {lang === 'vi' ? 'Cấu hình' : 'Settings'}
             </button>
             <button onClick={handleLogout} className="py-1.5 px-2 text-[11px] font-semibold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg">
@@ -668,7 +668,7 @@ export default function HomePage() {
       {/* ==================== VÙNG NỘI DUNG CHÍNH ==================== */}
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
         <header className="h-16 bg-white border-b border-slate-200 px-5 flex items-center justify-between gap-3 shrink-0">
-          <h2 className="text-lg font-bold text-[var(--brand-primary)] truncate">
+          <h2 className="text-lg font-bold text-brand truncate">
             {activeTab === 'overview' ? (lang === 'vi' ? 'Tổng quan điều hành' : 'Executive Overview')
               : activeTab === 'operations' ? t.tabs.operations
               : activeTab === 'plan' ? t.tabs.plan
@@ -683,22 +683,22 @@ export default function HomePage() {
                 {brands.map((b) => <option key={b.id} value={b.brand_code}>{b.brand_code}</option>)}
               </select>
               {profile?.role === 'ADMIN' && (
-                <button onClick={() => setBrandModalOpen(true)} className="ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-[var(--brand-primary)] text-white rounded">+</button>
+                <button onClick={() => setBrandModalOpen(true)} className="ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-brand text-white rounded">+</button>
               )}
             </div>
 
             <div className="flex items-center gap-1 bg-blue-50 border border-blue-200 rounded-lg px-2 py-1">
-              <select value={fxMode} onChange={(e) => saveFx(e.target.value as 'auto' | 'manual', fxRate)} className="bg-transparent text-[11px] font-bold text-[var(--brand-primary)] outline-none">
+              <select value={fxMode} onChange={(e) => saveFx(e.target.value as 'auto' | 'manual', fxRate)} className="bg-transparent text-[11px] font-bold text-brand outline-none">
                 <option value="auto">USD Auto</option>
                 <option value="manual">USD Tay</option>
               </select>
-              <input type="number" value={fxRate} onChange={(e) => saveFx('manual', Number(e.target.value) || 25993)} className="w-16 bg-transparent text-xs font-bold text-[var(--brand-primary)] text-right outline-none" />
+              <input type="number" value={fxRate} onChange={(e) => saveFx('manual', Number(e.target.value) || 25993)} className="w-16 bg-transparent text-xs font-bold text-brand text-right outline-none" />
               <span className="text-[10px] text-slate-500">₫</span>
             </div>
 
             <div className="flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-bold">
-              <button onClick={() => toggleLang('vi')} className={`px-2 py-0.5 rounded ${lang === 'vi' ? 'bg-[var(--brand-primary)] text-white' : 'text-slate-600'}`}>VI</button>
-              <button onClick={() => toggleLang('en')} className={`px-2 py-0.5 rounded ${lang === 'en' ? 'bg-[var(--brand-primary)] text-white' : 'text-slate-600'}`}>EN</button>
+              <button onClick={() => toggleLang('vi')} className={`px-2 py-0.5 rounded ${lang === 'vi' ? 'bg-brand text-white' : 'text-slate-600'}`}>VI</button>
+              <button onClick={() => toggleLang('en')} className={`px-2 py-0.5 rounded ${lang === 'en' ? 'bg-brand text-white' : 'text-slate-600'}`}>EN</button>
             </div>
 
             <button onClick={() => loadWorkspace(user.id)} title={t.refresh} className="px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg border border-slate-200">↻</button>
@@ -718,18 +718,18 @@ export default function HomePage() {
                   <span>{dash.overdue.length > 0 ? (lang === 'vi' ? `CẢNH BÁO: Có ${dash.overdue.length} hạng mục đang trễ hạn!` : `WARNING: ${dash.overdue.length} overdue items!`) : (lang === 'vi' ? 'Trạng thái tốt: Không có hạng mục nào trễ hạn.' : 'All good: No overdue items.')}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <select value={timeFilter} onChange={(e) => setTimeFilter(e.target.value as 'ALL' | 'YEAR' | 'QUARTER' | 'MONTH')} className="px-2.5 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-lg text-[var(--brand-primary)]">
+                  <select value={timeFilter} onChange={(e) => setTimeFilter(e.target.value as 'ALL' | 'YEAR' | 'QUARTER' | 'MONTH')} className="px-2.5 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-lg text-brand">
                     <option value="ALL">{lang === 'vi' ? 'Thời gian: Tất cả' : 'Time: All'}</option>
                     <option value="YEAR">{lang === 'vi' ? 'Năm nay' : 'This year'}</option>
                     <option value="QUARTER">{lang === 'vi' ? 'Quý này' : 'This quarter'}</option>
                     <option value="MONTH">{lang === 'vi' ? 'Tháng này' : 'This month'}</option>
                   </select>
-                  <select value={scopeFilter} onChange={(e) => setScopeFilter(e.target.value as 'ALL' | 'DOMESTIC' | 'INTL')} className="px-2.5 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-lg text-[var(--brand-primary)]">
+                  <select value={scopeFilter} onChange={(e) => setScopeFilter(e.target.value as 'ALL' | 'DOMESTIC' | 'INTL')} className="px-2.5 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-lg text-brand">
                     <option value="ALL">{lang === 'vi' ? 'Thị trường: Tất cả' : 'Market: All'}</option>
                     <option value="DOMESTIC">{lang === 'vi' ? 'Nội địa (VN)' : 'Domestic (VN)'}</option>
                     <option value="INTL">{lang === 'vi' ? 'Quốc tế' : 'International'}</option>
                   </select>
-                  <button onClick={() => window.print()} className="px-3 py-2 text-xs font-semibold bg-[var(--brand-primary)] text-white rounded-lg">{lang === 'vi' ? 'In / PDF' : 'Print / PDF'}</button>
+                  <button onClick={() => window.print()} className="px-3 py-2 text-xs font-semibold bg-brand text-white rounded-lg">{lang === 'vi' ? 'In / PDF' : 'Print / PDF'}</button>
                 </div>
               </div>
 
@@ -741,7 +741,7 @@ export default function HomePage() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
                       <thead><tr className="bg-red-100/60 text-red-800"><th className="p-2.5">Type</th><th className="p-2.5">Code</th><th className="p-2.5">Title</th><th className="p-2.5">Due</th><th className="p-2.5 text-right">Late</th></tr></thead>
-                      <tbody>{dash.overdue.map((it, i) => <tr key={i} className="border-t border-red-100"><td className="p-2.5">{it.type}</td><td className="p-2.5 font-bold text-[var(--brand-primary)]">{it.code}</td><td className="p-2.5">{it.title}</td><td className="p-2.5">{it.due}</td><td className="p-2.5 text-right font-bold text-red-600">{it.daysLate}d</td></tr>)}</tbody>
+                      <tbody>{dash.overdue.map((it, i) => <tr key={i} className="border-t border-red-100"><td className="p-2.5">{it.type}</td><td className="p-2.5 font-bold text-brand">{it.code}</td><td className="p-2.5">{it.title}</td><td className="p-2.5">{it.due}</td><td className="p-2.5 text-right font-bold text-red-600">{it.daysLate}d</td></tr>)}</tbody>
                     </table>
                   </div>
                 </div>
@@ -751,8 +751,8 @@ export default function HomePage() {
                 <div className="rounded-xl bg-white p-4 border border-slate-200 shadow-sm border-t-4 border-t-[var(--brand-primary)]">
                   <div className="text-[11px] font-bold text-slate-500 uppercase">{t.totalRev}</div>
                   <div className="text-xl font-extrabold mt-1">{fmtVnd(dash.viewTotal)}</div>
-                  <div className="flex justify-between text-xs text-slate-500 mt-1"><span>{fmtUsd(dash.viewTotal)}</span><b className="text-[var(--brand-primary)]">{dash.kpiPct.toFixed(1)}% KPI</b></div>
-                  <div className="w-full h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden"><div className="h-full bg-[var(--brand-primary)]" style={{ width: `${Math.min(100, dash.kpiPct)}%` }} /></div>
+                  <div className="flex justify-between text-xs text-slate-500 mt-1"><span>{fmtUsd(dash.viewTotal)}</span><b className="text-brand">{dash.kpiPct.toFixed(1)}% KPI</b></div>
+                  <div className="w-full h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden"><div className="h-full bg-brand" style={{ width: `${Math.min(100, dash.kpiPct)}%` }} /></div>
                 </div>
                 <div className="rounded-xl bg-white p-4 border border-slate-200 shadow-sm border-t-4 border-t-emerald-600">
                   <div className="text-[11px] font-bold text-slate-500 uppercase">{t.oemPo}</div>
@@ -791,49 +791,49 @@ export default function HomePage() {
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                  <div className="flex justify-between mb-3 pb-2 border-b border-slate-100"><h3 className="text-sm font-bold text-[var(--brand-primary)]">{lang === 'vi' ? 'Doanh số & KPI năm' : 'Sales & Annual KPI'}</h3><span className="text-[11px] bg-slate-100 px-2 py-0.5 rounded">Triệu VND</span></div>
+                  <div className="flex justify-between mb-3 pb-2 border-b border-slate-100"><h3 className="text-sm font-bold text-brand">{lang === 'vi' ? 'Doanh số & KPI năm' : 'Sales & Annual KPI'}</h3><span className="text-[11px] bg-slate-100 px-2 py-0.5 rounded">Triệu VND</span></div>
                   <div className="h-60 relative"><canvas ref={refMaster} /></div>
                 </div>
                 <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                  <div className="flex justify-between mb-3 pb-2 border-b border-slate-100"><h3 className="text-sm font-bold text-[var(--brand-primary)]">{lang === 'vi' ? 'Tỷ trọng OEM vs Phụ tùng' : 'OEM vs Parts Share'}</h3><span className="text-[11px] bg-slate-100 px-2 py-0.5 rounded">%</span></div>
+                  <div className="flex justify-between mb-3 pb-2 border-b border-slate-100"><h3 className="text-sm font-bold text-brand">{lang === 'vi' ? 'Tỷ trọng OEM vs Phụ tùng' : 'OEM vs Parts Share'}</h3><span className="text-[11px] bg-slate-100 px-2 py-0.5 rounded">%</span></div>
                   <div className="h-60 relative"><canvas ref={refSeg} /></div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                  <div className="flex justify-between mb-3 pb-2 border-b border-slate-100"><h3 className="text-sm font-bold text-[var(--brand-primary)]">{lang === 'vi' ? 'So sánh theo Thương hiệu' : 'By Brand'}</h3><span className="text-[11px] bg-slate-100 px-2 py-0.5 rounded">Triệu VND</span></div>
+                  <div className="flex justify-between mb-3 pb-2 border-b border-slate-100"><h3 className="text-sm font-bold text-brand">{lang === 'vi' ? 'So sánh theo Thương hiệu' : 'By Brand'}</h3><span className="text-[11px] bg-slate-100 px-2 py-0.5 rounded">Triệu VND</span></div>
                   <div className="h-60 relative"><canvas ref={refBrand} /></div>
                 </div>
                 <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                  <div className="flex justify-between mb-3 pb-2 border-b border-slate-100"><h3 className="text-sm font-bold text-[var(--brand-primary)]">{lang === 'vi' ? 'Doanh số theo Tỉnh / Khu vực' : 'Sales by Region'}</h3><span className="text-[11px] bg-slate-100 px-2 py-0.5 rounded">Triệu VND</span></div>
+                  <div className="flex justify-between mb-3 pb-2 border-b border-slate-100"><h3 className="text-sm font-bold text-brand">{lang === 'vi' ? 'Doanh số theo Tỉnh / Khu vực' : 'Sales by Region'}</h3><span className="text-[11px] bg-slate-100 px-2 py-0.5 rounded">Triệu VND</span></div>
                   <div className="h-60 relative"><canvas ref={refProv} /></div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                  <div className="flex justify-between mb-3 pb-2 border-b border-slate-100"><h3 className="text-sm font-bold text-[var(--brand-primary)]">{lang === 'vi' ? 'Phân bổ trạng thái dự án OEM' : 'OEM Project Status'}</h3><span className="text-[11px] bg-slate-100 px-2 py-0.5 rounded">Count</span></div>
+                  <div className="flex justify-between mb-3 pb-2 border-b border-slate-100"><h3 className="text-sm font-bold text-brand">{lang === 'vi' ? 'Phân bổ trạng thái dự án OEM' : 'OEM Project Status'}</h3><span className="text-[11px] bg-slate-100 px-2 py-0.5 rounded">Count</span></div>
                   <div className="h-60 relative"><canvas ref={refStatus} /></div>
                 </div>
                 <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm flex flex-col">
                   <div className="flex flex-wrap justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
-                    <h3 className="text-sm font-bold text-[var(--brand-primary)]">{lang === 'vi' ? 'Trọng tâm điều hành' : 'Executive Focus'}</h3>
+                    <h3 className="text-sm font-bold text-brand">{lang === 'vi' ? 'Trọng tâm điều hành' : 'Executive Focus'}</h3>
                     <div className="flex gap-1">
                       {([['stuck', lang === 'vi' ? 'Tắc nghẽn OEM' : 'Stuck OEM'], ['debt', lang === 'vi' ? 'Công nợ' : 'AR Debt'], ['prio', lang === 'vi' ? 'Ưu tiên Cao' : 'High Prio']] as const).map(([k, lbl]) => (
-                        <button key={k} onClick={() => setFocusTab(k)} className={`px-2 py-1 text-[11px] font-semibold rounded ${focusTab === k ? 'bg-[var(--brand-primary)] text-white' : 'bg-blue-50 text-[var(--brand-primary)]'}`}>{lbl}</button>
+                        <button key={k} onClick={() => setFocusTab(k)} className={`px-2 py-1 text-[11px] font-semibold rounded ${focusTab === k ? 'bg-brand text-white' : 'bg-blue-50 text-brand'}`}>{lbl}</button>
                       ))}
                     </div>
                   </div>
                   <div className="h-60 overflow-y-auto text-xs">
                     {focusTab === 'stuck' && (dash.stuckOem.length === 0 ? <div className="text-emerald-600 p-4 font-medium">{lang === 'vi' ? 'Không có dự án OEM nào đang kẹt.' : 'No stuck OEM projects.'}</div> : (
-                      <table className="w-full text-left"><thead><tr className="bg-slate-50 text-slate-600"><th className="p-2">Code</th><th className="p-2">Customer</th><th className="p-2">Status</th></tr></thead><tbody>{dash.stuckOem.map((r) => <tr key={r.id} className="border-t border-slate-100"><td className="p-2 font-bold text-[var(--brand-primary)]">{r.data[0]}</td><td className="p-2">{r.data[2] || r.data[3]}</td><td className="p-2">{r.data[9]}</td></tr>)}</tbody></table>
+                      <table className="w-full text-left"><thead><tr className="bg-slate-50 text-slate-600"><th className="p-2">Code</th><th className="p-2">Customer</th><th className="p-2">Status</th></tr></thead><tbody>{dash.stuckOem.map((r) => <tr key={r.id} className="border-t border-slate-100"><td className="p-2 font-bold text-brand">{r.data[0]}</td><td className="p-2">{r.data[2] || r.data[3]}</td><td className="p-2">{r.data[9]}</td></tr>)}</tbody></table>
                     ))}
                     {focusTab === 'debt' && (dash.debts.length === 0 ? <div className="text-emerald-600 p-4 font-medium">{lang === 'vi' ? 'Không có công nợ chưa thanh toán.' : 'No unpaid receivables.'}</div> : (
                       <table className="w-full text-left"><thead><tr className="bg-slate-50 text-slate-600"><th className="p-2">Seg</th><th className="p-2">Code</th><th className="p-2">Status</th><th className="p-2 text-right">Amount</th></tr></thead><tbody>{dash.debts.slice(0, 6).map((d, i) => <tr key={i} className="border-t border-slate-100"><td className="p-2">{d.seg}</td><td className="p-2 font-bold">{d.code}</td><td className="p-2">{d.st}</td><td className="p-2 text-right font-bold">{fmtVnd(d.amt)}</td></tr>)}</tbody></table>
                     ))}
                     {focusTab === 'prio' && (dash.prioOem.length === 0 ? <div className="text-slate-400 p-4">{lang === 'vi' ? 'Không có dự án ưu tiên Cao.' : 'No high-priority projects.'}</div> : (
-                      <table className="w-full text-left"><thead><tr className="bg-slate-50 text-slate-600"><th className="p-2">Code</th><th className="p-2">Customer</th><th className="p-2">Status</th></tr></thead><tbody>{dash.prioOem.map((r) => <tr key={r.id} className="border-t border-slate-100"><td className="p-2 font-bold text-[var(--brand-primary)]">{r.data[0]}</td><td className="p-2">{r.data[2] || r.data[3]}</td><td className="p-2">{r.data[9]}</td></tr>)}</tbody></table>
+                      <table className="w-full text-left"><thead><tr className="bg-slate-50 text-slate-600"><th className="p-2">Code</th><th className="p-2">Customer</th><th className="p-2">Status</th></tr></thead><tbody>{dash.prioOem.map((r) => <tr key={r.id} className="border-t border-slate-100"><td className="p-2 font-bold text-brand">{r.data[0]}</td><td className="p-2">{r.data[2] || r.data[3]}</td><td className="p-2">{r.data[9]}</td></tr>)}</tbody></table>
                     ))}
                   </div>
                 </div>
@@ -841,23 +841,23 @@ export default function HomePage() {
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-                  <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex justify-between"><h3 className="text-sm font-bold text-[var(--brand-primary)]">{lang === 'vi' ? 'Top 5 dự án OEM giá trị lớn nhất' : 'Top 5 OEM Projects'}</h3><span className="text-[11px] text-slate-500">PO</span></div>
-                  <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr className="bg-slate-100 text-slate-600"><th className="p-2.5">Code</th><th className="p-2.5">Customer</th><th className="p-2.5">Status</th><th className="p-2.5 text-right">Value</th></tr></thead><tbody>{dash.topOem.length === 0 ? <tr><td colSpan={4} className="p-4 text-center text-slate-400">{t.empty}</td></tr> : dash.topOem.map((it, i) => <tr key={i} className="border-t border-slate-100"><td className="p-2.5 font-bold text-[var(--brand-primary)]">{it.code}</td><td className="p-2.5">{it.kh}</td><td className="p-2.5">{it.st}</td><td className="p-2.5 text-right font-bold">{fmtVnd(it.val)}</td></tr>)}</tbody></table></div>
+                  <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex justify-between"><h3 className="text-sm font-bold text-brand">{lang === 'vi' ? 'Top 5 dự án OEM giá trị lớn nhất' : 'Top 5 OEM Projects'}</h3><span className="text-[11px] text-slate-500">PO</span></div>
+                  <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr className="bg-slate-100 text-slate-600"><th className="p-2.5">Code</th><th className="p-2.5">Customer</th><th className="p-2.5">Status</th><th className="p-2.5 text-right">Value</th></tr></thead><tbody>{dash.topOem.length === 0 ? <tr><td colSpan={4} className="p-4 text-center text-slate-400">{t.empty}</td></tr> : dash.topOem.map((it, i) => <tr key={i} className="border-t border-slate-100"><td className="p-2.5 font-bold text-brand">{it.code}</td><td className="p-2.5">{it.kh}</td><td className="p-2.5">{it.st}</td><td className="p-2.5 text-right font-bold">{fmtVnd(it.val)}</td></tr>)}</tbody></table></div>
                 </div>
                 <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-                  <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex justify-between"><h3 className="text-sm font-bold text-[var(--brand-primary)]">{lang === 'vi' ? 'Hạng mục sắp đến hạn (7 ngày tới)' : 'Upcoming Due (7 Days)'}</h3></div>
+                  <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex justify-between"><h3 className="text-sm font-bold text-brand">{lang === 'vi' ? 'Hạng mục sắp đến hạn (7 ngày tới)' : 'Upcoming Due (7 Days)'}</h3></div>
                   <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr className="bg-slate-100 text-slate-600"><th className="p-2.5">Type</th><th className="p-2.5">Code</th><th className="p-2.5">Title</th><th className="p-2.5">Due</th><th className="p-2.5 text-right">Left</th></tr></thead><tbody>{dash.upcoming.length === 0 ? <tr><td colSpan={5} className="p-4 text-center text-slate-400">{t.empty}</td></tr> : dash.upcoming.map((it, i) => <tr key={i} className="border-t border-slate-100"><td className="p-2.5">{it.type}</td><td className="p-2.5 font-bold">{it.code}</td><td className="p-2.5">{it.title}</td><td className="p-2.5">{it.due}</td><td className="p-2.5 text-right font-bold text-amber-700">{it.daysLeft}d</td></tr>)}</tbody></table></div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-                  <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 font-bold text-sm text-[var(--brand-primary)]">{t.brandTable}</div>
-                  <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr className="bg-slate-100 text-slate-600"><th className="p-2.5">{t.brandCode}</th><th className="p-2.5 text-right">DA</th><th className="p-2.5 text-right">Est</th><th className="p-2.5 text-right">PO OEM</th><th className="p-2.5 text-right">Parts</th><th className="p-2.5 text-right">Total</th></tr></thead><tbody>{Object.entries(dash.byBrand).map(([b, v]) => <tr key={b} className="border-t border-slate-100"><td className="p-2.5 font-bold text-[var(--brand-primary)]">{b}</td><td className="p-2.5 text-right">{v.projects}</td><td className="p-2.5 text-right">{fmtVnd(v.est)}</td><td className="p-2.5 text-right">{fmtVnd(v.po)}</td><td className="p-2.5 text-right">{fmtVnd(v.pt)}</td><td className="p-2.5 text-right font-bold text-[var(--brand-primary)]">{fmtVnd(v.po + v.pt)}</td></tr>)}</tbody></table></div>
+                  <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 font-bold text-sm text-brand">{t.brandTable}</div>
+                  <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr className="bg-slate-100 text-slate-600"><th className="p-2.5">{t.brandCode}</th><th className="p-2.5 text-right">DA</th><th className="p-2.5 text-right">Est</th><th className="p-2.5 text-right">PO OEM</th><th className="p-2.5 text-right">Parts</th><th className="p-2.5 text-right">Total</th></tr></thead><tbody>{Object.entries(dash.byBrand).map(([b, v]) => <tr key={b} className="border-t border-slate-100"><td className="p-2.5 font-bold text-brand">{b}</td><td className="p-2.5 text-right">{v.projects}</td><td className="p-2.5 text-right">{fmtVnd(v.est)}</td><td className="p-2.5 text-right">{fmtVnd(v.po)}</td><td className="p-2.5 text-right">{fmtVnd(v.pt)}</td><td className="p-2.5 text-right font-bold text-brand">{fmtVnd(v.po + v.pt)}</td></tr>)}</tbody></table></div>
                 </div>
                 <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-                  <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 font-bold text-sm text-[var(--brand-primary)]">{lang === 'vi' ? 'Phân tách theo Mảng kinh doanh' : 'Breakdown by Segment'}</div>
-                  <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr className="bg-slate-100 text-slate-600"><th className="p-2.5">Segment</th><th className="p-2.5 text-right">Est</th><th className="p-2.5 text-right">Rev/PO (VND)</th><th className="p-2.5 text-right">USD</th><th className="p-2.5 text-right">%</th></tr></thead><tbody><tr className="border-t border-slate-100"><td className="p-2.5 font-bold text-[var(--brand-primary)]">OEM</td><td className="p-2.5 text-right">{fmtVnd(dash.viewEst)}</td><td className="p-2.5 text-right">{fmtVnd(dash.viewPo)}</td><td className="p-2.5 text-right">{fmtUsd(dash.viewPo)}</td><td className="p-2.5 text-right font-bold">{dash.oS}%</td></tr><tr className="border-t border-slate-100"><td className="p-2.5 font-bold text-[var(--brand-primary)]">{lang === 'vi' ? 'Phụ tùng xe máy' : 'Motorcycle Parts'}</td><td className="p-2.5 text-right">{fmtVnd(dash.viewPt)}</td><td className="p-2.5 text-right">{fmtVnd(dash.viewPt)}</td><td className="p-2.5 text-right">{fmtUsd(dash.viewPt)}</td><td className="p-2.5 text-right font-bold">{dash.pS}%</td></tr></tbody></table></div>
+                  <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 font-bold text-sm text-brand">{lang === 'vi' ? 'Phân tách theo Mảng kinh doanh' : 'Breakdown by Segment'}</div>
+                  <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr className="bg-slate-100 text-slate-600"><th className="p-2.5">Segment</th><th className="p-2.5 text-right">Est</th><th className="p-2.5 text-right">Rev/PO (VND)</th><th className="p-2.5 text-right">USD</th><th className="p-2.5 text-right">%</th></tr></thead><tbody><tr className="border-t border-slate-100"><td className="p-2.5 font-bold text-brand">OEM</td><td className="p-2.5 text-right">{fmtVnd(dash.viewEst)}</td><td className="p-2.5 text-right">{fmtVnd(dash.viewPo)}</td><td className="p-2.5 text-right">{fmtUsd(dash.viewPo)}</td><td className="p-2.5 text-right font-bold">{dash.oS}%</td></tr><tr className="border-t border-slate-100"><td className="p-2.5 font-bold text-brand">{lang === 'vi' ? 'Phụ tùng xe máy' : 'Motorcycle Parts'}</td><td className="p-2.5 text-right">{fmtVnd(dash.viewPt)}</td><td className="p-2.5 text-right">{fmtVnd(dash.viewPt)}</td><td className="p-2.5 text-right">{fmtUsd(dash.viewPt)}</td><td className="p-2.5 text-right font-bold">{dash.pS}%</td></tr></tbody></table></div>
                 </div>
               </div>
             </section>
@@ -867,8 +867,8 @@ export default function HomePage() {
           {activeTab === 'operations' && (
             <section className="space-y-4">
               <div className="bg-white p-3 rounded-xl border border-slate-200 flex flex-wrap gap-2">
-                <button onClick={() => { setBizGroup('OEM'); setOpenKey('OEM_A'); }} className={`px-3.5 py-2 text-xs font-bold rounded-lg border ${bizGroup === 'OEM' ? 'bg-[var(--brand-primary)] text-white border-[var(--brand-primary)]' : 'bg-white text-slate-700 border-slate-300'}`}>{t.oemGroup}</button>
-                <button onClick={() => { setBizGroup('PT'); setOpenKey('PT_A'); }} className={`px-3.5 py-2 text-xs font-bold rounded-lg border ${bizGroup === 'PT' ? 'bg-[var(--brand-primary)] text-white border-[var(--brand-primary)]' : 'bg-white text-slate-700 border-slate-300'}`}>{t.ptGroup}</button>
+                <button onClick={() => { setBizGroup('OEM'); setOpenKey('OEM_A'); }} className={`px-3.5 py-2 text-xs font-bold rounded-lg border ${bizGroup === 'OEM' ? 'bg-brand text-white border-brand' : 'bg-white text-slate-700 border-slate-300'}`}>{t.oemGroup}</button>
+                <button onClick={() => { setBizGroup('PT'); setOpenKey('PT_A'); }} className={`px-3.5 py-2 text-xs font-bold rounded-lg border ${bizGroup === 'PT' ? 'bg-brand text-white border-brand' : 'bg-white text-slate-700 border-slate-300'}`}>{t.ptGroup}</button>
               </div>
               {renderAccordions(bizGroup === 'OEM' ? OEM_KEYS : PT_KEYS)}
             </section>
@@ -880,10 +880,10 @@ export default function HomePage() {
           {/* TAB 4: THỐNG KÊ */}
           {activeTab === 'stats' && (
             <section className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-              <h2 className="text-sm font-bold text-[var(--brand-primary)] mb-3">{t.brandTable}</h2>
+              <h2 className="text-sm font-bold text-brand mb-3">{t.brandTable}</h2>
               <table className="w-full text-left text-xs">
                 <thead><tr className="border-b bg-slate-50 text-slate-600"><th className="p-2.5">{t.brandCode}</th><th className="p-2.5 text-right">OEM</th><th className="p-2.5 text-right">OEM PO (VND)</th><th className="p-2.5 text-right">Parts (VND)</th><th className="p-2.5 text-right">Total (USD)</th></tr></thead>
-                <tbody>{Object.entries(dash.byBrand).map(([code, v]) => <tr key={code} className="border-b border-slate-100"><td className="p-2.5 font-bold text-[var(--brand-primary)]">{code}</td><td className="p-2.5 text-right">{v.projects}</td><td className="p-2.5 text-right">{fmtVnd(v.po)}</td><td className="p-2.5 text-right">{fmtVnd(v.pt)}</td><td className="p-2.5 text-right font-semibold">{fmtUsd(v.po + v.pt)}</td></tr>)}</tbody>
+                <tbody>{Object.entries(dash.byBrand).map(([code, v]) => <tr key={code} className="border-b border-slate-100"><td className="p-2.5 font-bold text-brand">{code}</td><td className="p-2.5 text-right">{v.projects}</td><td className="p-2.5 text-right">{fmtVnd(v.po)}</td><td className="p-2.5 text-right">{fmtVnd(v.pt)}</td><td className="p-2.5 text-right font-semibold">{fmtUsd(v.po + v.pt)}</td></tr>)}</tbody>
               </table>
             </section>
           )}
@@ -902,11 +902,11 @@ export default function HomePage() {
               )}
 
               <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-                <div className="px-4 py-3 bg-slate-50 border-b font-bold text-sm text-[var(--brand-primary)]">{t.logsTitle}</div>
+                <div className="px-4 py-3 bg-slate-50 border-b font-bold text-sm text-brand">{t.logsTitle}</div>
                 <div className="overflow-x-auto max-h-80">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-slate-100 text-slate-600"><tr><th className="p-2">Time</th><th className="p-2">User</th><th className="p-2">Role</th><th className="p-2">Target</th><th className="p-2">Action</th><th className="p-2">Detail</th></tr></thead>
-                    <tbody>{logs.length === 0 ? <tr><td colSpan={6} className="p-4 text-center text-slate-400">{t.empty}</td></tr> : logs.map((l) => <tr key={l.id} className="border-t border-slate-100"><td className="p-2 text-slate-500 whitespace-nowrap">{new Date(l.created_at).toLocaleString()}</td><td className="p-2 font-semibold">{l.user_name}</td><td className="p-2">{l.role}</td><td className="p-2 font-mono">{l.target}</td><td className="p-2"><span className="px-1.5 py-0.5 bg-blue-50 text-[var(--brand-primary)] rounded font-bold text-[10px]">{l.action}</span></td><td className="p-2 text-slate-600">{l.detail}</td></tr>)}</tbody>
+                    <tbody>{logs.length === 0 ? <tr><td colSpan={6} className="p-4 text-center text-slate-400">{t.empty}</td></tr> : logs.map((l) => <tr key={l.id} className="border-t border-slate-100"><td className="p-2 text-slate-500 whitespace-nowrap">{new Date(l.created_at).toLocaleString()}</td><td className="p-2 font-semibold">{l.user_name}</td><td className="p-2">{l.role}</td><td className="p-2 font-mono">{l.target}</td><td className="p-2"><span className="px-1.5 py-0.5 bg-blue-50 text-brand rounded font-bold text-[10px]">{l.action}</span></td><td className="p-2 text-slate-600">{l.detail}</td></tr>)}</tbody>
                   </table>
                 </div>
               </div>
@@ -919,7 +919,7 @@ export default function HomePage() {
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
           <form onSubmit={handleSaveRecord} className="bg-white rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
-            <div className="px-5 py-3.5 bg-[var(--brand-primary)] text-white flex justify-between items-center"><h3 className="font-bold text-sm">{SCHEMAS[modalKey].title[lang]}</h3><button type="button" onClick={() => setModalOpen(false)} className="text-lg">×</button></div>
+            <div className="px-5 py-3.5 bg-brand text-white flex justify-between items-center"><h3 className="font-bold text-sm">{SCHEMAS[modalKey].title[lang]}</h3><button type="button" onClick={() => setModalOpen(false)} className="text-lg">×</button></div>
             <div className="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3">
               {getHeaders(modalKey).filter((h) => h.active).map((h) => (
                 <div key={h.idx}>
@@ -932,7 +932,7 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-            <div className="px-5 py-3 border-t flex justify-end gap-2"><button type="button" onClick={() => setModalOpen(false)} className="px-4 py-2 text-xs bg-slate-100 rounded-lg font-semibold">{t.cancel}</button><button type="submit" className="px-5 py-2 text-xs bg-[var(--brand-primary)] text-white rounded-lg font-semibold">{t.save}</button></div>
+            <div className="px-5 py-3 border-t flex justify-end gap-2"><button type="button" onClick={() => setModalOpen(false)} className="px-4 py-2 text-xs bg-slate-100 rounded-lg font-semibold">{t.cancel}</button><button type="submit" className="px-5 py-2 text-xs bg-brand text-white rounded-lg font-semibold">{t.save}</button></div>
           </form>
         </div>
       )}
@@ -941,7 +941,7 @@ export default function HomePage() {
       {viewRec && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-xl">
-            <div className="px-5 py-3.5 bg-[var(--brand-primary)] text-white flex justify-between items-center"><h3 className="font-bold text-sm">{SCHEMAS[viewRec.key].title[lang]}</h3><button onClick={() => setViewRec(null)} className="text-lg">×</button></div>
+            <div className="px-5 py-3.5 bg-brand text-white flex justify-between items-center"><h3 className="font-bold text-sm">{SCHEMAS[viewRec.key].title[lang]}</h3><button onClick={() => setViewRec(null)} className="text-lg">×</button></div>
             <div className="p-4 overflow-y-auto divide-y divide-slate-100 text-xs">{getHeaders(viewRec.key).filter((h) => h.active).map((h) => <div key={h.idx} className="py-2 flex justify-between gap-3"><span className="text-slate-500 font-semibold">{h.label}</span><span className="font-medium text-right">{viewRec.data[h.idx] || '—'}</span></div>)}</div>
           </div>
         </div>
@@ -951,7 +951,7 @@ export default function HomePage() {
       {brandModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
           <form onSubmit={handleAddBrand} className="bg-white rounded-2xl w-full max-w-sm overflow-hidden shadow-xl">
-            <div className="px-5 py-3.5 bg-[var(--brand-primary)] text-white flex justify-between items-center"><h3 className="font-bold text-sm">{t.addBrand}</h3><button type="button" onClick={() => setBrandModalOpen(false)} className="text-lg">×</button></div>
+            <div className="px-5 py-3.5 bg-brand text-white flex justify-between items-center"><h3 className="font-bold text-sm">{t.addBrand}</h3><button type="button" onClick={() => setBrandModalOpen(false)} className="text-lg">×</button></div>
             <div className="p-5 space-y-3">
               <input required placeholder="AD-TECHNO, TUONG-LAI..." value={newBrandCode} onChange={(e) => setNewBrandCode(e.target.value)} className="w-full px-3 py-2 text-xs rounded-lg border border-emerald-300 bg-emerald-50 font-bold uppercase" />
               <input placeholder={t.brandName} value={newBrandName} onChange={(e) => setNewBrandName(e.target.value)} className="w-full px-3 py-2 text-xs rounded-lg border border-emerald-300 bg-emerald-50" />

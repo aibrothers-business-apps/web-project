@@ -56,11 +56,11 @@ export default function DataAccordion({
               <button
                 type="button"
                 onClick={() => setOpenKey(isOpen ? '' : key)}
-                className="flex items-center gap-2 font-bold text-sm text-[var(--brand-primary)]"
+                className="flex items-center gap-2 font-bold text-sm text-brand"
               >
                 <span>{isOpen ? '▾' : '▸'}</span>
                 <span>{sc.title[lang]}</span>
-                <span className="px-2 py-0.5 text-[10px] rounded-full bg-[var(--brand-primary)]/10">{rows.length}</span>
+                <span className="px-2 py-0.5 text-[10px] rounded-full bg-brand/10">{rows.length}</span>
               </button>
               <div className="flex items-center gap-2">
                 <input
@@ -72,7 +72,7 @@ export default function DataAccordion({
                 {profile?.can_create && (
                   <button
                     onClick={() => onAddOrEdit(key)}
-                    className="px-2.5 py-1 text-xs font-semibold bg-[var(--brand-primary)] text-white rounded-lg"
+                    className="px-2.5 py-1 text-xs font-semibold bg-brand text-white rounded-lg"
                   >
                     {t.addRow}
                   </button>
@@ -123,7 +123,7 @@ export default function DataAccordion({
                             {profile?.can_edit && (
                               <button
                                 onClick={() => onAddOrEdit(key, r)}
-                                className="px-2 py-0.5 text-[10px] bg-blue-50 text-[var(--brand-primary)] border border-blue-200 rounded"
+                                className="px-2 py-0.5 text-[10px] bg-blue-50 text-brand border border-blue-200 rounded"
                               >
                                 {t.edit}
                               </button>
