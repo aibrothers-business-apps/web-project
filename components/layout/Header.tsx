@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Brand, Lang, TabKey } from '@/lib/types';
+import ThemeSwitcher from '@/components/ThemeSwitcher';
 
 interface HeaderProps {
   activeTab: TabKey;
@@ -49,7 +50,12 @@ export default function Header({
         >
           ☰
         </button>
-        <h2 className="truncate text-base font-bold text-slate-900">{title}</h2>
+        <h2
+          className="truncate text-base font-bold transition-colors"
+          style={{ color: 'var(--brand-primary, #0f3a60)' }}
+        >
+          {title}
+        </h2>
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
@@ -73,6 +79,9 @@ export default function Header({
         <div className="hidden sm:flex items-center rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-600">
           USD: <span className="ml-1 font-semibold text-slate-900">{usdRate.toLocaleString('vi-VN')}</span>
         </div>
+
+        {/* Nút Đổi 12 màu giao diện */}
+        <ThemeSwitcher />
 
         {/* Nút VI | EN */}
         <button

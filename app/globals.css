@@ -1,26 +1,74 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===== HỆ THỐNG 12 THEME MÀU ĐÔNG - TÂY CHO AR-BIZ ===== */
+:root,
+[data-theme="thuy"] {
+  --brand-primary: #0f3a60;
+  --brand-primary-hover: #0a2945;
+  --brand-accent: #0284c7;
+  --brand-soft: #e0f2fe;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="kim"] {
+  --brand-primary: #475569;
+  --brand-primary-hover: #334155;
+  --brand-accent: #94a3b8;
+  --brand-soft: #f1f5f9;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="moc"] {
+  --brand-primary: #059669;
+  --brand-primary-hover: #047857;
+  --brand-accent: #10b981;
+  --brand-soft: #d1fae5;
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+[data-theme="hoa"] {
+  --brand-primary: #b91c1c;
+  --brand-primary-hover: #991b1b;
+  --brand-accent: #ef4444;
+  --brand-soft: #fee2e2;
+}
+[data-theme="tho"] {
+  --brand-primary: #b45309;
+  --brand-primary-hover: #92400e;
+  --brand-accent: #d97706;
+  --brand-soft: #fef3c7;
+}
+[data-theme="earth"] {
+  --brand-primary: #3f6212;
+  --brand-primary-hover: #365314;
+  --brand-accent: #65a30d;
+  --brand-soft: #ecfccb;
+}
+[data-theme="water"] {
+  --brand-primary: #0e7490;
+  --brand-primary-hover: #155e75;
+  --brand-accent: #06b6d4;
+  --brand-soft: #cffafe;
+}
+[data-theme="air"] {
+  --brand-primary: #4f46e5;
+  --brand-primary-hover: #4338ca;
+  --brand-accent: #6366f1;
+  --brand-soft: #e0e7ff;
+}
+[data-theme="fire"] {
+  --brand-primary: #c2410c;
+  --brand-primary-hover: #9a3412;
+  --brand-accent: #f97316;
+  --brand-soft: #ffedd5;
+}
+[data-theme="dark"] {
+  --brand-primary: #0f172a;
+  --brand-primary-hover: #1e293b;
+  --brand-accent: #38bdf8;
+  --brand-soft: #e2e8f0;
+}
+[data-theme="aether"] {
+  --brand-primary: #6d28d9;
+  --brand-primary-hover: #5b21b6;
+  --brand-accent: #8b5cf6;
+  --brand-soft: #ede9fe;
+}
+[data-theme="jade"] {
+  --brand-primary: #0f766e;
+  --brand-primary-hover: #115e59;
+  --brand-accent: #14b8a6;
+  --brand-soft: #ccfbf1;
 }
