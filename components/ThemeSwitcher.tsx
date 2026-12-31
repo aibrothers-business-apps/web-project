@@ -1,19 +1,26 @@
 "use client";
 import { useEffect, useState } from "react";
 
-const THEMES = [
-  { id: "kim", label: "Kim (Bạch Kim)", color: "#475569", group: "Đông" },
-  { id: "moc", label: "Mộc (Lục Lâm)", color: "#059669", group: "Đông" },
-  { id: "thuy", label: "Thủy (Huyền Thủy)", color: "#0f3a60", group: "Đông" },
-  { id: "hoa", label: "Hỏa (Xích Hỏa)", color: "#b91c1c", group: "Đông" },
-  { id: "tho", label: "Thổ (Hoàng Thổ)", color: "#b45309", group: "Đông" },
-  { id: "earth", label: "Earth (Đất)", color: "#3f6212", group: "Tây" },
-  { id: "water", label: "Water (Nước)", color: "#0e7490", group: "Tây" },
-  { id: "air", label: "Air (Khí)", color: "#4f46e5", group: "Tây" },
-  { id: "fire", label: "Fire (Lửa)", color: "#c2410c", group: "Tây" },
-  { id: "dark", label: "Nocturne (Đêm)", color: "#0f172a", group: "Giao thoa" },
-  { id: "aether", label: "Aether (Tím)", color: "#6d28d9", group: "Giao thoa" },
-  { id: "jade", label: "Jade (Ngọc Bích)", color: "#0f766e", group: "Giao thoa" },
+type ThemeItem = {
+  id: string;
+  label: string;
+  color: string;
+  custom?: boolean;
+};
+
+const PRESET_THEMES: ThemeItem[] = [
+  { id: "kim", label: "Kim (Bạch Kim)", color: "#475569" },
+  { id: "moc", label: "Mộc (Lục Lâm)", color: "#059669" },
+  { id: "thuy", label: "Thủy (Huyền Thủy)", color: "#0f3a60" },
+  { id: "hoa", label: "Hỏa (Xích Hỏa)", color: "#b91c1c" },
+  { id: "tho", label: "Thổ (Hoàng Thổ)", color: "#b45309" },
+  { id: "earth", label: "Earth (Đất)", color: "#3f6212" },
+  { id: "water", label: "Water (Nước)", color: "#0e7490" },
+  { id: "air", label: "Air (Khí)", color: "#4f46e5" },
+  { id: "fire", label: "Fire (Lửa)", color: "#c2410c" },
+  { id: "dark", label: "Nocturne (Đêm)", color: "#0f172a" },
+  { id: "aether", label: "Aether (Tím)", color: "#6d28d9" },
+  { id: "jade", label: "Jade (Ngọc Bích)", color: "#0f766e" },
 ];
 
 function applyCustomColor(hex: string) {
@@ -21,7 +28,7 @@ function applyCustomColor(hex: string) {
   document.documentElement.style.setProperty("--brand-primary", hex);
   document.documentElement.style.setProperty("--brand-primary-hover", hex);
   document.documentElement.style.setProperty("--brand-accent", hex);
-  document.documentElement.style.setProperty("--brand-soft", `${hex}22`);
+  document.documentElement.style.setProperty("--brand-soft", `${hex}18`);
 }
 
 function clearCustomColor() {
@@ -32,43 +39,81 @@ function clearCustomColor() {
 }
 
 export default function ThemeSwitcher() {
-  const [theme, setTheme] = useState("thuy");
-  const [customColor, setCustomColor] = useState("#ec4899");
+  const [themeId, setThemeId] = useState("thuy");
+  const [customThemes, setCustomThemes] = useState<ThemeItem[]>([]);
+  const [newName, setNewName] = useState("");
+  const [newColor, setNewColor] = useState("#ec4899");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem("ar-biz-theme") || "thuy";
-    const savedCustom = localStorage.getItem("ar-biz-custom-color") || "#ec4899";
-    setCustomColor(savedCustom);
-    setTheme(saved);
+    const savedListRaw = localStorage.getItem("ar-biz-custom-themes");
+    let loadedList: ThemeItem[] = [];
+    if (savedListRaw) {
+      try {
+        loadedList = JSON.parse(savedListRaw);
+        setCustomThemes(loadedList);
+      } catch {
+        loadedList = [];
+      }
+    }
 
-    if (saved === "custom") {
-      applyCustomColor(savedCustom);
+    const savedId = localStorage.getItem("ar-biz-theme") || "thuy";
+    setThemeId(savedId);
+
+    const foundCustom = loadedList.find((t) => t.id === savedId);
+    if (foundCustom) {
+      applyCustomColor(foundCustom.color);
+    } else if (PRESET_THEMES.some((t) => t.id === savedId)) {
+      clearCustomColor();
+      document.documentElement.setAttribute("data-theme", savedId);
     } else {
       clearCustomColor();
-      document.documentElement.setAttribute("data-theme", saved);
+      document.documentElement.setAttribute("data-theme", "thuy");
+      setThemeId("thuy");
     }
   }, []);
 
-  const changeTheme = (id: string) => {
-    setTheme(id);
-    localStorage.setItem("ar-biz-theme", id);
-    clearCustomColor();
-    document.documentElement.setAttribute("data-theme", id);
+  const allThemes = [...PRESET_THEMES, ...customThemes];
+  const current = allThemes.find((t) => t.id === themeId) || PRESET_THEMES[2];
+
+  const selectTheme = (item: ThemeItem) => {
+    setThemeId(item.id);
+    localStorage.setItem("ar-biz-theme", item.id);
+    if (item.custom) {
+      applyCustomColor(item.color);
+    } else {
+      clearCustomColor();
+      document.documentElement.setAttribute("data-theme", item.id);
+    }
     setOpen(false);
   };
 
-  const handleCustomChange = (hex: string) => {
-    setCustomColor(hex);
-    setTheme("custom");
-    localStorage.setItem("ar-biz-theme", "custom");
-    localStorage.setItem("ar-biz-custom-color", hex);
-    applyCustomColor(hex);
+  const addCustomTheme = () => {
+    const hex = newColor.trim();
+    if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
+    const label = newName.trim() || `Màu ${hex}`;
+    const item: ThemeItem = {
+      id: `custom-${Date.now()}`,
+      label,
+      color: hex,
+      custom: true,
+    };
+    const updated = [...customThemes, item];
+    setCustomThemes(updated);
+    localStorage.setItem("ar-biz-custom-themes", JSON.stringify(updated));
+    setNewName("");
+    selectTheme(item);
   };
 
-  const current = THEMES.find((t) => t.id === theme);
-  const displayColor = theme === "custom" ? customColor : current?.color || "#0f3a60";
-  const displayLabel = theme === "custom" ? `Tự chọn (${customColor})` : current?.label || "Thủy (Huyền Thủy)";
+  const deleteCustomTheme = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const updated = customThemes.filter((t) => t.id !== id);
+    setCustomThemes(updated);
+    localStorage.setItem("ar-biz-custom-themes", JSON.stringify(updated));
+    if (themeId === id) {
+      selectTheme(PRESET_THEMES[2]); // Quay ve Thuy
+    }
+  };
 
   return (
     <div className="relative">
@@ -80,24 +125,24 @@ export default function ThemeSwitcher() {
       >
         <span
           className="w-3.5 h-3.5 rounded-full border border-white shadow-sm"
-          style={{ backgroundColor: displayColor }}
+          style={{ backgroundColor: current.color }}
         />
-        <span className="hidden sm:inline">{displayLabel}</span>
+        <span className="hidden sm:inline max-w-[120px] truncate">{current.label}</span>
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-64 p-3 bg-white rounded-xl shadow-lg border border-slate-200 z-50">
+        <div className="absolute right-0 mt-2 w-72 p-3 bg-white rounded-xl shadow-xl border border-slate-200 z-50">
           <div className="text-[11px] font-semibold text-slate-400 uppercase mb-2">
-            Chọn màu giao diện (12)
+            Bộ màu có sẵn (12)
           </div>
           <div className="grid grid-cols-2 gap-1.5">
-            {THEMES.map((t) => (
+            {PRESET_THEMES.map((t) => (
               <button
                 key={t.id}
                 type="button"
-                onClick={() => changeTheme(t.id)}
+                onClick={() => selectTheme(t)}
                 className={`flex items-center gap-2 px-2 py-1.5 rounded-lg text-left text-xs transition-colors ${
-                  theme === t.id
+                  themeId === t.id
                     ? "bg-slate-100 font-semibold text-slate-900 ring-1 ring-slate-300"
                     : "hover:bg-slate-50 text-slate-600"
                 }`}
@@ -111,32 +156,78 @@ export default function ThemeSwitcher() {
             ))}
           </div>
 
+          {customThemes.length > 0 && (
+            <div className="mt-3 pt-2.5 border-t border-slate-100">
+              <div className="text-[11px] font-semibold text-slate-400 uppercase mb-1.5">
+                Màu của bạn
+              </div>
+              <div className="space-y-1 max-h-28 overflow-y-auto">
+                {customThemes.map((t) => (
+                  <div
+                    key={t.id}
+                    onClick={() => selectTheme(t)}
+                    className={`flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-xs cursor-pointer transition-colors ${
+                      themeId === t.id
+                        ? "bg-slate-100 font-semibold text-slate-900 ring-1 ring-slate-300"
+                        : "hover:bg-slate-50 text-slate-600"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className="w-3 h-3 rounded-full shrink-0"
+                        style={{ backgroundColor: t.color }}
+                      />
+                      <span className="truncate">{t.label}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={(e) => deleteCustomTheme(t.id, e)}
+                      className="text-slate-400 hover:text-red-500 px-1 text-xs font-bold"
+                      title="Xóa màu này"
+                    >
+                      ×
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="mt-3 pt-2.5 border-t border-slate-100">
             <div className="text-[11px] font-semibold text-slate-400 uppercase mb-1.5">
-              Tự pha màu riêng
+              Tự thêm màu mới
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 mb-2">
               <input
                 type="color"
-                value={customColor}
-                onChange={(e) => handleCustomChange(e.target.value)}
-                className="w-8 h-8 rounded cursor-pointer border border-slate-200 p-0.5 bg-white"
-                title="Chọn màu tùy ý"
+                value={newColor}
+                onChange={(e) => setNewColor(e.target.value)}
+                className="w-8 h-8 rounded cursor-pointer border border-slate-200 p-0.5 bg-white shrink-0"
+                title="Chọn màu từ bảng màu"
               />
               <input
                 type="text"
-                value={customColor}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  setCustomColor(val);
-                  if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
-                    handleCustomChange(val);
-                  }
-                }}
+                value={newColor}
+                onChange={(e) => setNewColor(e.target.value)}
                 placeholder="#ec4899"
-                className="flex-1 px-2 py-1 text-xs font-mono border border-slate-200 rounded-md text-slate-700 outline-none focus:border-slate-400"
+                className="w-20 px-2 py-1 text-xs font-mono border border-slate-200 rounded-md text-slate-700 outline-none focus:border-slate-400"
+              />
+              <input
+                type="text"
+                value={newName}
+                onChange={(e) => setNewName(e.target.value)}
+                placeholder="Đặt tên màu..."
+                className="flex-1 min-w-0 px-2 py-1 text-xs border border-slate-200 rounded-md text-slate-700 outline-none focus:border-slate-400"
               />
             </div>
+            <button
+              type="button"
+              onClick={addCustomTheme}
+              className="w-full py-1.5 rounded-lg text-xs font-semibold text-white transition-opacity hover:opacity-90"
+              style={{ backgroundColor: /^#[0-9A-Fa-f]{6}$/.test(newColor) ? newColor : "#0f3a60" }}
+            >
+              + Thêm & Áp dụng màu này
+            </button>
           </div>
         </div>
       )}
