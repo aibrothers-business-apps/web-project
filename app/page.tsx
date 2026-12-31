@@ -445,7 +445,7 @@ export default function HomePage() {
       {/* ==================== SIDEBAR TRÁI ==================== */}
       <aside className="w-64 shrink-0 bg-white border-r border-slate-200 flex flex-col shadow-sm">
         <div role="button" tabIndex={0} onClick={() => setActiveTab('overview')} onKeyDown={(e) => e.key === 'Enter' && setActiveTab('overview')} title="Về Tổng quan" className="mx-2 mt-2 mb-0 p-2 rounded-xl border-2 border-white/30 bg-brand text-white flex items-center gap-2.5 shrink-0 cursor-pointer select-none shadow-sm hover:border-white/70 hover:opacity-95 transition-all">
-          <div className="w-9 h-9 rounded-lg overflow-hidden shrink-0 border border-white/40"><img src="/logo-ar-biz.png" alt="AR-BIZ" className="w-full h-full object-cover scale-[1.45]" /></div>
+          <img src="/logo-ar-biz.png?v=2" alt="AR-BIZ" className="w-9 h-9 rounded-lg object-cover shrink-0 border border-white/40" />
           <div className="min-w-0">
             <div className="font-bold text-sm leading-tight truncate">AR-BIZ</div>
             <div className="text-[10px] text-slate-200 leading-tight truncate">{company?.name || 'Business Management System'}</div>
