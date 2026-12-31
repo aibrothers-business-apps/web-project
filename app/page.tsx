@@ -444,7 +444,7 @@ export default function HomePage() {
     <div className="h-screen overflow-hidden flex bg-[#f4f6f9] text-slate-900">
       {/* ==================== SIDEBAR TRÁI ==================== */}
       <aside className="w-64 shrink-0 bg-white border-r border-slate-200 flex flex-col shadow-sm">
-        <div onClick={() => setActiveTab('overview')} title="Về Tổng quan" className="h-16 px-4 bg-brand text-white flex items-center gap-3 shrink-0 cursor-pointer hover:opacity-95 transition-opacity">
+<div role="button" tabIndex={0} onClick={() => setActiveTab('overview')} onKeyDown={(e) => e.key === 'Enter' && setActiveTab('overview')} title="Về Tổng quan" className="h-16 px-4 bg-brand text-white flex items-center gap-3 shrink-0 cursor-pointer select-none hover:opacity-95 transition-opacity">
           <img src="/logo-ar-biz.png" alt="AR-BIZ" className="w-9 h-9 rounded-lg bg-white p-0.5 object-contain shrink-0" />
           <div className="min-w-0">
             <div className="font-bold text-sm leading-tight truncate">AR-BIZ</div>

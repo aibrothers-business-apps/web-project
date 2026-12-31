@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 
 type ThemeItem = {
   id: string;
@@ -38,6 +39,22 @@ function clearCustomColor() {
   document.documentElement.style.removeProperty("--brand-soft");
 }
 
+function applyThemeToDOM(id: string, list: ThemeItem[]) {
+  const foundCustom = list.find((t) => t.id === id);
+  if (foundCustom) {
+    applyCustomColor(foundCustom.color);
+    return foundCustom.id;
+  }
+  if (PRESET_THEMES.some((t) => t.id === id)) {
+    clearCustomColor();
+    document.documentElement.setAttribute("data-theme", id);
+    return id;
+  }
+  clearCustomColor();
+  document.documentElement.setAttribute("data-theme", "thuy");
+  return "thuy";
+}
+
 export default function ThemeSwitcher() {
   const [themeId, setThemeId] = useState("thuy");
   const [customThemes, setCustomThemes] = useState<ThemeItem[]>([]);
@@ -45,50 +62,71 @@ export default function ThemeSwitcher() {
   const [newColor, setNewColor] = useState("#ec4899");
   const [open, setOpen] = useState(false);
 
+  const syncToCloud = async (nextThemeId: string, nextList: ThemeItem[]) => {
+    try {
+      await supabase.auth.updateUser({
+        data: {
+          ar_biz_theme: nextThemeId,
+          ar_biz_custom_themes: nextList,
+        },
+      });
+    } catch {
+      // Bo qua neu chua dang nhap hoac mat mang tam thoi
+    }
+  };
+
   useEffect(() => {
-    const savedListRaw = localStorage.getItem("ar-biz-custom-themes");
-    let loadedList: ThemeItem[] = [];
-    if (savedListRaw) {
+    // 1. Nap nhanh tu localStorage de khong bi chop mau khi tai trang
+    let localList: ThemeItem[] = [];
+    try {
+      const raw = localStorage.getItem("ar-biz-custom-themes");
+      if (raw) localList = JSON.parse(raw);
+    } catch {
+      localList = [];
+    }
+    const localId = localStorage.getItem("ar-biz-theme") || "thuy";
+    setCustomThemes(localList);
+    setThemeId(applyThemeToDOM(localId, localList));
+
+    // 2. Dong bo tu tai khoan Supabase (uu tien du lieu cloud khi dang nhap o thiet bi moi)
+    const loadFromAccount = async () => {
       try {
-        loadedList = JSON.parse(savedListRaw);
-        setCustomThemes(loadedList);
+        const { data } = await supabase.auth.getUser();
+        const meta = data.user?.user_metadata;
+        if (!meta) return;
+
+        const cloudList: ThemeItem[] = Array.isArray(meta.ar_biz_custom_themes)
+          ? meta.ar_biz_custom_themes
+          : localList;
+        const cloudId: string =
+          typeof meta.ar_biz_theme === "string" ? meta.ar_biz_theme : localId;
+
+        setCustomThemes(cloudList);
+        const applied = applyThemeToDOM(cloudId, cloudList);
+        setThemeId(applied);
+
+        localStorage.setItem("ar-biz-custom-themes", JSON.stringify(cloudList));
+        localStorage.setItem("ar-biz-theme", applied);
       } catch {
-        loadedList = [];
+        // Giu nguyen local neu loi mang
       }
-    }
+    };
 
-    const savedId = localStorage.getItem("ar-biz-theme") || "thuy";
-    setThemeId(savedId);
-
-    const foundCustom = loadedList.find((t) => t.id === savedId);
-    if (foundCustom) {
-      applyCustomColor(foundCustom.color);
-    } else if (PRESET_THEMES.some((t) => t.id === savedId)) {
-      clearCustomColor();
-      document.documentElement.setAttribute("data-theme", savedId);
-    } else {
-      clearCustomColor();
-      document.documentElement.setAttribute("data-theme", "thuy");
-      setThemeId("thuy");
-    }
+    loadFromAccount();
   }, []);
 
   const allThemes = [...PRESET_THEMES, ...customThemes];
   const current = allThemes.find((t) => t.id === themeId) || PRESET_THEMES[2];
 
-  const selectTheme = (item: ThemeItem) => {
+  const selectTheme = async (item: ThemeItem) => {
     setThemeId(item.id);
     localStorage.setItem("ar-biz-theme", item.id);
-    if (item.custom) {
-      applyCustomColor(item.color);
-    } else {
-      clearCustomColor();
-      document.documentElement.setAttribute("data-theme", item.id);
-    }
+    applyThemeToDOM(item.id, customThemes);
     setOpen(false);
+    await syncToCloud(item.id, customThemes);
   };
 
-  const addCustomTheme = () => {
+  const addCustomTheme = async () => {
     const hex = newColor.trim();
     if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
     const label = newName.trim() || `Màu ${hex}`;
@@ -101,18 +139,24 @@ export default function ThemeSwitcher() {
     const updated = [...customThemes, item];
     setCustomThemes(updated);
     localStorage.setItem("ar-biz-custom-themes", JSON.stringify(updated));
+    setThemeId(item.id);
+    localStorage.setItem("ar-biz-theme", item.id);
+    applyCustomColor(item.color);
     setNewName("");
-    selectTheme(item);
+    setOpen(false);
+    await syncToCloud(item.id, updated);
   };
 
-  const deleteCustomTheme = (id: string, e: React.MouseEvent) => {
+  const deleteCustomTheme = async (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
     const updated = customThemes.filter((t) => t.id !== id);
     setCustomThemes(updated);
     localStorage.setItem("ar-biz-custom-themes", JSON.stringify(updated));
-    if (themeId === id) {
-      selectTheme(PRESET_THEMES[2]); // Quay ve Thuy
-    }
+    const nextId = themeId === id ? "thuy" : themeId;
+    setThemeId(nextId);
+    localStorage.setItem("ar-biz-theme", nextId);
+    applyThemeToDOM(nextId, updated);
+    await syncToCloud(nextId, updated);
   };
 
   return (
@@ -121,7 +165,7 @@ export default function ThemeSwitcher() {
         type="button"
         onClick={() => setOpen(!open)}
         className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 shadow-sm transition-colors"
-        title="Đổi màu giao diện"
+        title="Đổi màu giao diện (đồng bộ theo tài khoản)"
       >
         <span
           className="w-3.5 h-3.5 rounded-full border border-white shadow-sm"
@@ -159,7 +203,7 @@ export default function ThemeSwitcher() {
           {customThemes.length > 0 && (
             <div className="mt-3 pt-2.5 border-t border-slate-100">
               <div className="text-[11px] font-semibold text-slate-400 uppercase mb-1.5">
-                Màu của bạn
+                Màu của bạn (đã đồng bộ)
               </div>
               <div className="space-y-1 max-h-28 overflow-y-auto">
                 {customThemes.map((t) => (
@@ -226,7 +270,7 @@ export default function ThemeSwitcher() {
               className="w-full py-1.5 rounded-lg text-xs font-semibold text-white transition-opacity hover:opacity-90"
               style={{ backgroundColor: /^#[0-9A-Fa-f]{6}$/.test(newColor) ? newColor : "#0f3a60" }}
             >
-              + Thêm & Áp dụng màu này
+              + Thêm & Lưu theo tài khoản
             </button>
           </div>
         </div>
