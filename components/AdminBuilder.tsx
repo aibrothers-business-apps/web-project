@@ -221,8 +221,8 @@ export default function AdminBuilder({ lang, companyId, schemas, profiles, onRef
   const pillBtn = (active: boolean) =>
     `px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
       active
-        ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]'
-        : 'bg-white text-slate-700 border-slate-300 hover:border-[#1e3a5f] hover:text-[#1e3a5f]'
+        ? 'bg-[var(--brand-primary)] text-white border-[var(--brand-primary)]'
+        : 'bg-white text-slate-700 border-slate-300 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]'
     }`;
 
   return (
@@ -278,7 +278,7 @@ export default function AdminBuilder({ lang, companyId, schemas, profiles, onRef
       {subTab === 'schema' && (
         <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-4">
           <div className="flex flex-wrap items-center gap-3">
-            <label className="text-xs font-bold text-[#1e3a5f]">
+            <label className="text-xs font-bold text-[var(--brand-primary)]">
               {lang === 'vi' ? 'Chọn bảng:' : 'Table:'}
             </label>
             <select
@@ -323,7 +323,7 @@ export default function AdminBuilder({ lang, companyId, schemas, profiles, onRef
                 <button
                   onClick={addField}
                   disabled={saving}
-                  className="px-3 py-1.5 text-xs font-bold bg-[#1e3a5f] text-white rounded-lg"
+                  className="px-3 py-1.5 text-xs font-bold bg-[var(--brand-primary)] text-white rounded-lg"
                 >
                   {lang === 'vi' ? '+ Thêm cột' : '+ Add Column'}
                 </button>
@@ -349,7 +349,7 @@ export default function AdminBuilder({ lang, companyId, schemas, profiles, onRef
                             onBlur={(e) => {
                               if (e.target.value !== f.label) renameField(idx, e.target.value);
                             }}
-                            className="w-full px-2 py-1 border border-transparent hover:border-slate-300 focus:border-[#1e3a5f] rounded bg-transparent font-medium"
+                            className="w-full px-2 py-1 border border-transparent hover:border-slate-300 focus:border-[var(--brand-primary)] rounded bg-transparent font-medium"
                           />
                         </td>
                         <td className="p-2 uppercase text-[10px] font-bold text-slate-500">{f.type}</td>
@@ -388,7 +388,7 @@ export default function AdminBuilder({ lang, companyId, schemas, profiles, onRef
             <input value={ddKey} onChange={(e) => setDdKey(e.target.value)} placeholder="Mã (VD: MATERIAL)" className="px-2.5 py-1.5 border rounded-lg bg-white uppercase font-semibold" />
             <input value={ddName} onChange={(e) => setDdName(e.target.value)} placeholder="Tên danh mục" className="px-2.5 py-1.5 border rounded-lg bg-white" />
             <input value={ddOpts} onChange={(e) => setDdOpts(e.target.value)} placeholder="Giá trị cách bởi dấu phẩy (,)" className="px-2.5 py-1.5 border rounded-lg bg-white" />
-            <button onClick={saveDropdown} disabled={saving} className="px-3 py-1.5 font-bold bg-[#1e3a5f] text-white rounded-lg">
+            <button onClick={saveDropdown} disabled={saving} className="px-3 py-1.5 font-bold bg-[var(--brand-primary)] text-white rounded-lg">
               {lang === 'vi' ? '+ Thêm danh mục' : '+ Add List'}
             </button>
           </div>
@@ -399,7 +399,7 @@ export default function AdminBuilder({ lang, companyId, schemas, profiles, onRef
               dropdowns.map((d) => (
                 <div key={d.id} className="p-3 rounded-lg border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="font-bold text-[#1e3a5f]">{d.list_key}</span> — {d.list_name}
+                    <span className="font-bold text-[var(--brand-primary)]">{d.list_key}</span> — {d.list_name}
                   </div>
                   <div className="flex flex-wrap gap-1">
                     {(d.options || []).map((o: string) => (
@@ -430,7 +430,7 @@ export default function AdminBuilder({ lang, companyId, schemas, profiles, onRef
             <tbody>
               {profiles.map((p) => (
                 <tr key={p.id} className="border-t border-slate-100">
-                  <td className="p-2.5 font-bold text-[#1e3a5f]">{p.full_name || p.id.slice(0, 8)}</td>
+                  <td className="p-2.5 font-bold text-[var(--brand-primary)]">{p.full_name || p.id.slice(0, 8)}</td>
                   <td className="p-2.5">
                     <select value={p.role} onChange={(e) => updateUserPerm(p.id, { role: e.target.value })} className="px-2 py-1 border border-slate-300 rounded text-xs font-semibold">
                       <option value="ADMIN">ADMIN</option>
@@ -482,7 +482,7 @@ export default function AdminBuilder({ lang, companyId, schemas, profiles, onRef
                 <button
                   key={k}
                   onClick={() => setFlags({ ...flags, [k]: !v })}
-                  className={`px-3 py-1.5 rounded-lg border font-bold uppercase text-[11px] ${v ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-white text-slate-500 border-slate-300'}`}
+                  className={`px-3 py-1.5 rounded-lg border font-bold uppercase text-[11px] ${v ? 'bg-[var(--brand-primary)] text-white border-[var(--brand-primary)]' : 'bg-white text-slate-500 border-slate-300'}`}
                 >
                   {k}: {v ? 'ON' : 'OFF'}
                 </button>
@@ -490,7 +490,7 @@ export default function AdminBuilder({ lang, companyId, schemas, profiles, onRef
             </div>
           </div>
 
-          <button onClick={saveSettings} disabled={saving} className="px-4 py-2 bg-[#1e3a5f] text-white font-bold rounded-lg">
+          <button onClick={saveSettings} disabled={saving} className="px-4 py-2 bg-[var(--brand-primary)] text-white font-bold rounded-lg">
             {lang === 'vi' ? 'Lưu cấu hình hệ thống' : 'Save Settings'}
           </button>
         </div>
@@ -501,7 +501,7 @@ export default function AdminBuilder({ lang, companyId, schemas, profiles, onRef
         <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-4 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
             <div>
-              <div className="font-bold text-[#1e3a5f]">{lang === 'vi' ? 'Sao lưu toàn bộ dữ liệu' : 'Full Data Backup'}</div>
+              <div className="font-bold text-[var(--brand-primary)]">{lang === 'vi' ? 'Sao lưu toàn bộ dữ liệu' : 'Full Data Backup'}</div>
               <div className="text-slate-500">{lang === 'vi' ? 'Tải file JSON chứa schemas, brands và toàn bộ bản ghi.' : 'Download JSON snapshot of schemas, brands and records.'}</div>
             </div>
             <button onClick={exportBackupJson} disabled={saving} className="px-3.5 py-2 bg-emerald-600 text-white font-bold rounded-lg">
@@ -510,7 +510,7 @@ export default function AdminBuilder({ lang, companyId, schemas, profiles, onRef
           </div>
 
           <div>
-            <div className="font-bold text-[#1e3a5f] mb-2">{lang === 'vi' ? 'Thùng rác (Khôi phục dòng đã xóa)' : 'Trash (Restore Deleted Records)'}</div>
+            <div className="font-bold text-[var(--brand-primary)] mb-2">{lang === 'vi' ? 'Thùng rác (Khôi phục dòng đã xóa)' : 'Trash (Restore Deleted Records)'}</div>
             {trash.length === 0 ? (
               <div className="text-slate-400 p-4 text-center">{lang === 'vi' ? 'Thùng rác đang trống.' : 'Trash is empty.'}</div>
             ) : (
@@ -525,7 +525,7 @@ export default function AdminBuilder({ lang, companyId, schemas, profiles, onRef
                         <td className="p-2 font-mono">{r.schema_key}</td>
                         <td className="p-2">{(r.data || [])[0] || '—'}</td>
                         <td className="p-2 text-right">
-                          <button onClick={() => restoreRecord(r.id)} className="px-2.5 py-1 bg-blue-50 text-[#1e3a5f] border border-blue-200 rounded font-semibold">
+                          <button onClick={() => restoreRecord(r.id)} className="px-2.5 py-1 bg-blue-50 text-[var(--brand-primary)] border border-blue-200 rounded font-semibold">
                             {lang === 'vi' ? 'Khôi phục' : 'Restore'}
                           </button>
                         </td>

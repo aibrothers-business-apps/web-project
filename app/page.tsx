@@ -415,18 +415,18 @@ export default function HomePage() {
         <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg border border-slate-200">
           <div className="mb-6 text-center">
             <img src="/logo-ar-biz.png" alt="AR-BIZ" className="mx-auto mb-3 h-14 w-auto object-contain" />
-            <h1 className="text-2xl font-bold text-[#1e3a5f]">AR-BIZ</h1>
+            <h1 className="text-2xl font-bold text-[var(--brand-primary)]">AR-BIZ</h1>
             <p className="text-xs text-slate-500 mt-1">Business Management System</p>
           </div>
           {status && <div className="mb-3 rounded-lg bg-red-50 border border-red-200 p-2.5 text-xs text-red-700">{status}</div>}
           <div className="mb-4 grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1">
-            <button type="button" onClick={() => setAuthMode('login')} className={`rounded py-2 text-xs font-bold ${authMode === 'login' ? 'bg-[#1e3a5f] text-white' : 'text-slate-600'}`}>Đăng nhập / Login</button>
-            <button type="button" onClick={() => setAuthMode('register')} className={`rounded py-2 text-xs font-bold ${authMode === 'register' ? 'bg-[#1e3a5f] text-white' : 'text-slate-600'}`}>Đăng ký / Sign up</button>
+            <button type="button" onClick={() => setAuthMode('login')} className={`rounded py-2 text-xs font-bold ${authMode === 'login' ? 'bg-[var(--brand-primary)] text-white' : 'text-slate-600'}`}>Đăng nhập / Login</button>
+            <button type="button" onClick={() => setAuthMode('register')} className={`rounded py-2 text-xs font-bold ${authMode === 'register' ? 'bg-[var(--brand-primary)] text-white' : 'text-slate-600'}`}>Đăng ký / Sign up</button>
           </div>
           <form onSubmit={handleAuth} className="space-y-3">
             <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            <button type="submit" disabled={authLoading} className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-semibold text-white">{authLoading ? '...' : authMode === 'login' ? 'Login' : 'Create Account'}</button>
+            <button type="submit" disabled={authLoading} className="w-full rounded-lg bg-[var(--brand-primary)] py-2.5 text-sm font-semibold text-white">{authLoading ? '...' : authMode === 'login' ? 'Login' : 'Create Account'}</button>
           </form>
         </div>
       </main>
@@ -436,15 +436,15 @@ export default function HomePage() {
   const navBtnClass = (k: TabKey) =>
     `w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium border transition ${
       activeTab === k
-        ? 'bg-[#1e3a5f] text-white border-[#1e3a5f] shadow-sm'
-        : 'bg-white text-slate-700 border-slate-200 hover:border-[#1e3a5f] hover:text-[#1e3a5f]'
+        ? 'bg-[var(--brand-primary)] text-white border-[var(--brand-primary)] shadow-sm'
+        : 'bg-white text-slate-700 border-slate-200 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]'
     }`;
 
   return (
     <div className="h-screen overflow-hidden flex bg-[#f4f6f9] text-slate-900">
       {/* ==================== SIDEBAR TRÁI ==================== */}
       <aside className="w-64 shrink-0 bg-white border-r border-slate-200 flex flex-col shadow-sm">
-        <div className="h-16 px-4 bg-[#1e3a5f] text-white flex items-center gap-3 shrink-0">
+        <div className="h-16 px-4 bg-[var(--brand-primary)] text-white flex items-center gap-3 shrink-0">
           <img src="/logo-ar-biz.png" alt="AR-BIZ" className="w-9 h-9 rounded-lg bg-white p-0.5 object-contain shrink-0" />
           <div className="min-w-0">
             <div className="font-bold text-sm leading-tight truncate">AR-BIZ</div>
@@ -479,7 +479,7 @@ export default function HomePage() {
         <div className="p-3 border-t border-slate-200 bg-slate-50 shrink-0 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <div className="text-xs font-bold text-[#1e3a5f] truncate">{profile?.full_name || user.email}</div>
+              <div className="text-xs font-bold text-[var(--brand-primary)] truncate">{profile?.full_name || user.email}</div>
               <div className="text-[10px] text-slate-500 truncate">
                 {profile?.role || '---'} • {[
                   profile?.can_create ? (lang === 'vi' ? 'Nhập' : 'C') : '',
@@ -491,7 +491,7 @@ export default function HomePage() {
             <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-200 text-slate-700 shrink-0">{brandFilter}</span>
           </div>
           <div className="grid grid-cols-2 gap-1.5">
-            <button onClick={() => setActiveTab('admin')} className="py-1.5 px-2 text-[11px] font-semibold text-[#1e3a5f] bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg">
+            <button onClick={() => setActiveTab('admin')} className="py-1.5 px-2 text-[11px] font-semibold text-[var(--brand-primary)] bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg">
               {lang === 'vi' ? 'Cấu hình' : 'Settings'}
             </button>
             <button onClick={handleLogout} className="py-1.5 px-2 text-[11px] font-semibold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg">
@@ -504,7 +504,7 @@ export default function HomePage() {
       {/* ==================== VÙNG NỘI DUNG CHÍNH ==================== */}
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
         <header className="h-16 bg-white border-b border-slate-200 px-5 flex items-center justify-between gap-3 shrink-0">
-          <h2 className="text-lg font-bold text-[#1e3a5f] truncate">
+          <h2 className="text-lg font-bold text-[var(--brand-primary)] truncate">
             {activeTab === 'overview' ? (lang === 'vi' ? 'Tổng quan điều hành' : 'Executive Overview')
               : activeTab === 'operations' ? t.tabs.operations
               : activeTab === 'plan' ? t.tabs.plan
@@ -519,23 +519,23 @@ export default function HomePage() {
                 {brands.map((b) => <option key={b.id} value={b.brand_code}>{b.brand_code}</option>)}
               </select>
               {profile?.role === 'ADMIN' && (
-                <button onClick={() => setBrandModalOpen(true)} className="ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-[#1e3a5f] text-white rounded">+</button>
+                <button onClick={() => setBrandModalOpen(true)} className="ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-[var(--brand-primary)] text-white rounded">+</button>
               )}
             </div>
 
             <div className="flex items-center gap-1 bg-blue-50 border border-blue-200 rounded-lg px-2 py-1">
-              <select value={fxMode} onChange={(e) => saveFx(e.target.value as 'auto' | 'manual', fxRate)} className="bg-transparent text-[11px] font-bold text-[#1e3a5f] outline-none">
+              <select value={fxMode} onChange={(e) => saveFx(e.target.value as 'auto' | 'manual', fxRate)} className="bg-transparent text-[11px] font-bold text-[var(--brand-primary)] outline-none">
                 <option value="auto">USD Auto</option>
                 <option value="manual">USD Tay</option>
               </select>
-              <input type="number" value={fxRate} onChange={(e) => saveFx('manual', Number(e.target.value) || 25993)} className="w-16 bg-transparent text-xs font-bold text-[#1e3a5f] text-right outline-none" />
+              <input type="number" value={fxRate} onChange={(e) => saveFx('manual', Number(e.target.value) || 25993)} className="w-16 bg-transparent text-xs font-bold text-[var(--brand-primary)] text-right outline-none" />
               <span className="text-[10px] text-slate-500">₫</span>
             </div>
 
             <ThemeSwitcher />
             <div className="flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-bold">
-              <button onClick={() => toggleLang('vi')} className={`px-2 py-0.5 rounded ${lang === 'vi' ? 'bg-[#1e3a5f] text-white' : 'text-slate-600'}`}>VI</button>
-              <button onClick={() => toggleLang('en')} className={`px-2 py-0.5 rounded ${lang === 'en' ? 'bg-[#1e3a5f] text-white' : 'text-slate-600'}`}>EN</button>
+              <button onClick={() => toggleLang('vi')} className={`px-2 py-0.5 rounded ${lang === 'vi' ? 'bg-[var(--brand-primary)] text-white' : 'text-slate-600'}`}>VI</button>
+              <button onClick={() => toggleLang('en')} className={`px-2 py-0.5 rounded ${lang === 'en' ? 'bg-[var(--brand-primary)] text-white' : 'text-slate-600'}`}>EN</button>
             </div>
 
             <button onClick={() => loadWorkspace(user.id)} title={t.refresh} className="px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg border border-slate-200">↻</button>
@@ -568,8 +568,8 @@ export default function HomePage() {
           {activeTab === 'operations' && (
             <section className="space-y-4">
               <div className="bg-white p-3 rounded-xl border border-slate-200 flex flex-wrap gap-2">
-                <button onClick={() => { setBizGroup('OEM'); setOpenKey('OEM_A'); }} className={`px-3.5 py-2 text-xs font-bold rounded-lg border ${bizGroup === 'OEM' ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-white text-slate-700 border-slate-300'}`}>{t.oemGroup}</button>
-                <button onClick={() => { setBizGroup('PT'); setOpenKey('PT_A'); }} className={`px-3.5 py-2 text-xs font-bold rounded-lg border ${bizGroup === 'PT' ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-white text-slate-700 border-slate-300'}`}>{t.ptGroup}</button>
+                <button onClick={() => { setBizGroup('OEM'); setOpenKey('OEM_A'); }} className={`px-3.5 py-2 text-xs font-bold rounded-lg border ${bizGroup === 'OEM' ? 'bg-[var(--brand-primary)] text-white border-[var(--brand-primary)]' : 'bg-white text-slate-700 border-slate-300'}`}>{t.oemGroup}</button>
+                <button onClick={() => { setBizGroup('PT'); setOpenKey('PT_A'); }} className={`px-3.5 py-2 text-xs font-bold rounded-lg border ${bizGroup === 'PT' ? 'bg-[var(--brand-primary)] text-white border-[var(--brand-primary)]' : 'bg-white text-slate-700 border-slate-300'}`}>{t.ptGroup}</button>
               </div>
               <DataAccordion
                 keys={bizGroup === 'OEM' ? OEM_KEYS : PT_KEYS}
@@ -613,10 +613,10 @@ export default function HomePage() {
           {/* TAB 4: THỐNG KÊ */}
           {activeTab === 'stats' && (
             <section className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-              <h2 className="text-sm font-bold text-[#1e3a5f] mb-3">{t.brandTable}</h2>
+              <h2 className="text-sm font-bold text-[var(--brand-primary)] mb-3">{t.brandTable}</h2>
               <table className="w-full text-left text-xs">
                 <thead><tr className="border-b bg-slate-50 text-slate-600"><th className="p-2.5">{t.brandCode}</th><th className="p-2.5 text-right">OEM</th><th className="p-2.5 text-right">OEM PO (VND)</th><th className="p-2.5 text-right">Parts (VND)</th><th className="p-2.5 text-right">Total (USD)</th></tr></thead>
-                <tbody>{Object.entries(dash.byBrand).map(([code, v]) => <tr key={code} className="border-b border-slate-100"><td className="p-2.5 font-bold text-[#1e3a5f]">{code}</td><td className="p-2.5 text-right">{v.projects}</td><td className="p-2.5 text-right">{fmtVnd(v.po)}</td><td className="p-2.5 text-right">{fmtVnd(v.pt)}</td><td className="p-2.5 text-right font-semibold">{fmtUsd(v.po + v.pt)}</td></tr>)}</tbody>
+                <tbody>{Object.entries(dash.byBrand).map(([code, v]) => <tr key={code} className="border-b border-slate-100"><td className="p-2.5 font-bold text-[var(--brand-primary)]">{code}</td><td className="p-2.5 text-right">{v.projects}</td><td className="p-2.5 text-right">{fmtVnd(v.po)}</td><td className="p-2.5 text-right">{fmtVnd(v.pt)}</td><td className="p-2.5 text-right font-semibold">{fmtUsd(v.po + v.pt)}</td></tr>)}</tbody>
               </table>
             </section>
           )}
@@ -635,11 +635,11 @@ export default function HomePage() {
               )}
 
               <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-                <div className="px-4 py-3 bg-slate-50 border-b font-bold text-sm text-[#1e3a5f]">{t.logsTitle}</div>
+                <div className="px-4 py-3 bg-slate-50 border-b font-bold text-sm text-[var(--brand-primary)]">{t.logsTitle}</div>
                 <div className="overflow-x-auto max-h-80">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-slate-100 text-slate-600"><tr><th className="p-2">Time</th><th className="p-2">User</th><th className="p-2">Role</th><th className="p-2">Target</th><th className="p-2">Action</th><th className="p-2">Detail</th></tr></thead>
-                    <tbody>{logs.length === 0 ? <tr><td colSpan={6} className="p-4 text-center text-slate-400">{t.empty}</td></tr> : logs.map((l) => <tr key={l.id} className="border-t border-slate-100"><td className="p-2 text-slate-500 whitespace-nowrap">{new Date(l.created_at).toLocaleString()}</td><td className="p-2 font-semibold">{l.user_name}</td><td className="p-2">{l.role}</td><td className="p-2 font-mono">{l.target}</td><td className="p-2"><span className="px-1.5 py-0.5 bg-blue-50 text-[#1e3a5f] rounded font-bold text-[10px]">{l.action}</span></td><td className="p-2 text-slate-600">{l.detail}</td></tr>)}</tbody>
+                    <tbody>{logs.length === 0 ? <tr><td colSpan={6} className="p-4 text-center text-slate-400">{t.empty}</td></tr> : logs.map((l) => <tr key={l.id} className="border-t border-slate-100"><td className="p-2 text-slate-500 whitespace-nowrap">{new Date(l.created_at).toLocaleString()}</td><td className="p-2 font-semibold">{l.user_name}</td><td className="p-2">{l.role}</td><td className="p-2 font-mono">{l.target}</td><td className="p-2"><span className="px-1.5 py-0.5 bg-blue-50 text-[var(--brand-primary)] rounded font-bold text-[10px]">{l.action}</span></td><td className="p-2 text-slate-600">{l.detail}</td></tr>)}</tbody>
                   </table>
                 </div>
               </div>
