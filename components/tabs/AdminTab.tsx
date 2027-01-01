@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import {
@@ -80,7 +80,7 @@ export default function AdminTab({
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
               }`}
             >
-              {lang === 'VI' ? t.vi : t.en}
+              {lang === 'vi' ? t.vi : t.en}
             </button>
           );
         })}

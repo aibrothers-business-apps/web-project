@@ -1,4 +1,4 @@
-export type Lang = 'VI' | 'EN';
+﻿export type Lang = 'vi' | 'en';
 
 export type UserRole = 'ADMIN' | 'MANAGER' | 'STAFF' | 'PARTNER';
 

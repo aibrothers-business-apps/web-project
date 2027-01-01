@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useState } from 'react';
 import { Lang, SysSettings } from '@/lib/types';
@@ -52,13 +52,13 @@ export default function RulesAndFlags({
   return (
     <form onSubmit={handleSave} className="space-y-4">
       <h4 className="text-sm font-semibold text-slate-900">
-        {lang === 'VI' ? 'Cảnh báo, Webhook & Bật/Tắt Module' : 'Rules, Webhook & Feature Flags'}
+        {lang === 'vi' ? 'Cảnh báo, Webhook & Bật/Tắt Module' : 'Rules, Webhook & Feature Flags'}
       </h4>
 
       <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2">
         <div>
           <label className="mb-1 block text-xs font-medium text-slate-700">
-            {lang === 'VI' ? 'Cảnh báo trước hạn (ngày)' : 'Overdue warning (days)'}
+            {lang === 'vi' ? 'Cảnh báo trước hạn (ngày)' : 'Overdue warning (days)'}
           </label>
           <input
             type="number"
@@ -72,7 +72,7 @@ export default function RulesAndFlags({
         </div>
         <div>
           <label className="mb-1 block text-xs font-medium text-slate-700">
-            {lang === 'VI' ? 'Ngưỡng duyệt giá trị (VND)' : 'Approval threshold (VND)'}
+            {lang === 'vi' ? 'Ngưỡng duyệt giá trị (VND)' : 'Approval threshold (VND)'}
           </label>
           <input
             type="number"
@@ -86,7 +86,7 @@ export default function RulesAndFlags({
         </div>
         <div className="sm:col-span-2">
           <label className="mb-1 block text-xs font-medium text-slate-700">
-            Webhook URL ({lang === 'VI' ? 'tùy chọn' : 'optional'})
+            Webhook URL ({lang === 'vi' ? 'tùy chọn' : 'optional'})
           </label>
           <input
             type="url"
@@ -100,7 +100,7 @@ export default function RulesAndFlags({
 
       <div className="rounded-xl border border-slate-200 bg-white p-4">
         <div className="mb-2.5 text-xs font-semibold text-slate-800">
-          {lang === 'VI' ? 'Bật / Tắt phân hệ (Feature Flags)' : 'Module Feature Flags'}
+          {lang === 'vi' ? 'Bật / Tắt phân hệ (Feature Flags)' : 'Module Feature Flags'}
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {FLAG_LABELS.map((item) => {
@@ -116,7 +116,7 @@ export default function RulesAndFlags({
                     : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
                 }`}
               >
-                <span>{lang === 'VI' ? item.vi : item.en}</span>
+                <span>{lang === 'vi' ? item.vi : item.en}</span>
                 <span>{active ? 'ON' : 'OFF'}</span>
               </button>
             );
@@ -130,7 +130,7 @@ export default function RulesAndFlags({
           disabled={saving}
           className="rounded-lg border border-slate-900 bg-slate-900 px-4 py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
         >
-          {saving ? '...' : lang === 'VI' ? 'Lưu cấu hình' : 'Save Settings'}
+          {saving ? '...' : lang === 'vi' ? 'Lưu cấu hình' : 'Save Settings'}
         </button>
       </div>
     </form>

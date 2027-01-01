@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { Lang, SysDropdown } from '@/lib/types';
@@ -45,13 +45,13 @@ export default function DropdownManager({
   return (
     <div className="space-y-4">
       <h4 className="text-sm font-semibold text-slate-900">
-        {lang === 'VI' ? 'Danh mục chọn nhanh (sys_dropdowns)' : 'Dropdown Lists Manager'}
+        {lang === 'vi' ? 'Danh mục chọn nhanh (sys_dropdowns)' : 'Dropdown Lists Manager'}
       </h4>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {dropdowns.length === 0 ? (
           <div className="col-span-full rounded-xl border border-slate-200 bg-white p-6 text-center text-xs text-slate-400">
-            {lang === 'VI' ? 'Chưa có danh mục chọn nhanh nào.' : 'No dropdown lists yet.'}
+            {lang === 'vi' ? 'Chưa có danh mục chọn nhanh nào.' : 'No dropdown lists yet.'}
           </div>
         ) : (
           dropdowns.map((d) => (
@@ -109,7 +109,7 @@ export default function DropdownManager({
           disabled={saving}
           className="rounded-lg border border-slate-900 bg-slate-900 px-4 py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
         >
-          {saving ? '...' : lang === 'VI' ? 'Lưu danh mục' : 'Save List'}
+          {saving ? '...' : lang === 'vi' ? 'Lưu danh mục' : 'Save List'}
         </button>
       </form>
     </div>

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { Lang, Profile, TabKey } from '@/lib/types';
@@ -91,7 +91,7 @@ export default function Sidebar({
                 }`}
               >
                 <span className="text-base leading-none">{item.icon}</span>
-                <span>{lang === 'VI' ? item.label_vi : item.label_en}</span>
+                <span>{lang === 'vi' ? item.label_vi : item.label_en}</span>
               </button>
             );
           })}
@@ -112,7 +112,7 @@ export default function Sidebar({
               onClick={onLogout}
               className="mt-2.5 w-full rounded-md border border-slate-300 bg-white py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-100"
             >
-              {lang === 'VI' ? 'Đăng xuất' : 'Sign out'}
+              {lang === 'vi' ? 'Đăng xuất' : 'Sign out'}
             </button>
           </div>
         </div>

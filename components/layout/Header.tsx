@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { Brand, Lang, TabKey } from '@/lib/types';
@@ -37,7 +37,7 @@ export default function Header({
   refreshing = false,
   onOpenMobileMenu,
 }: HeaderProps) {
-  const title = lang === 'VI' ? TAB_TITLES[activeTab].vi : TAB_TITLES[activeTab].en;
+  const title = lang === 'vi' ? TAB_TITLES[activeTab].vi : TAB_TITLES[activeTab].en;
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4">
@@ -66,7 +66,7 @@ export default function Header({
           className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 outline-none focus:border-slate-900"
         >
           <option value="ALL">
-            {lang === 'VI' ? 'Tất cả thương hiệu' : 'All Brands'}
+            {lang === 'vi' ? 'Tất cả thương hiệu' : 'All Brands'}
           </option>
           {brands.map((b) => (
             <option key={b.id} value={b.code}>
@@ -89,7 +89,7 @@ export default function Header({
           onClick={onToggleLang}
           className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
         >
-          {lang === 'VI' ? 'VI | EN' : 'EN | VI'}
+          {lang === 'vi' ? 'VI | EN' : 'EN | VI'}
         </button>
 
         {/* Nút Làm mới */}
@@ -99,7 +99,7 @@ export default function Header({
           disabled={refreshing}
           className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
         >
-          {refreshing ? '...' : lang === 'VI' ? '↻ Làm mới' : '↻ Refresh'}
+          {refreshing ? '...' : lang === 'vi' ? '↻ Làm mới' : '↻ Refresh'}
         </button>
       </div>
     </header>

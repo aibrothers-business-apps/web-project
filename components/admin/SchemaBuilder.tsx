@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { DynamicField, DynamicSchema, Lang } from '@/lib/types';
@@ -72,7 +72,7 @@ export default function SchemaBuilder({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-sm font-semibold text-slate-900">
-          {lang === 'VI' ? 'Cấu trúc cột động (sys_schemas)' : 'Dynamic Schema Builder'}
+          {lang === 'vi' ? 'Cấu trúc cột động (sys_schemas)' : 'Dynamic Schema Builder'}
         </h4>
         <select
           value={activeSchema?.schema_key || ''}
@@ -81,7 +81,7 @@ export default function SchemaBuilder({
         >
           {schemas.map((s) => (
             <option key={s.schema_key} value={s.schema_key}>
-              {s.schema_key} — {lang === 'VI' ? s.title_vi : s.title_en || s.title_vi}
+              {s.schema_key} — {lang === 'vi' ? s.title_vi : s.title_en || s.title_vi}
             </option>
           ))}
         </select>
@@ -94,10 +94,10 @@ export default function SchemaBuilder({
             <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase text-slate-500">
               <tr>
                 <th className="px-3 py-2">Key</th>
-                <th className="px-3 py-2">{lang === 'VI' ? 'Tên VI' : 'Label VI'}</th>
-                <th className="px-3 py-2">{lang === 'VI' ? 'Kiểu' : 'Type'}</th>
-                <th className="px-3 py-2">{lang === 'VI' ? 'Bắt buộc' : 'Required'}</th>
-                <th className="px-3 py-2 text-right">{lang === 'VI' ? 'Hiển thị' : 'Visible'}</th>
+                <th className="px-3 py-2">{lang === 'vi' ? 'Tên VI' : 'Label VI'}</th>
+                <th className="px-3 py-2">{lang === 'vi' ? 'Kiểu' : 'Type'}</th>
+                <th className="px-3 py-2">{lang === 'vi' ? 'Bắt buộc' : 'Required'}</th>
+                <th className="px-3 py-2 text-right">{lang === 'vi' ? 'Hiển thị' : 'Visible'}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -118,7 +118,7 @@ export default function SchemaBuilder({
                           : 'border-emerald-200 bg-emerald-50 text-emerald-700'
                       }`}
                     >
-                      {f.hidden ? (lang === 'VI' ? 'Đang ẩn' : 'Hidden') : lang === 'VI' ? 'Đang hiện' : 'Shown'}
+                      {f.hidden ? (lang === 'vi' ? 'Đang ẩn' : 'Hidden') : lang === 'vi' ? 'Đang hiện' : 'Shown'}
                     </button>
                   </td>
                 </tr>
@@ -175,7 +175,7 @@ export default function SchemaBuilder({
           disabled={saving}
           className="rounded-lg border border-slate-900 bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
         >
-          + {lang === 'VI' ? 'Thêm cột' : 'Add Field'}
+          + {lang === 'vi' ? 'Thêm cột' : 'Add Field'}
         </button>
       </form>
     </div>

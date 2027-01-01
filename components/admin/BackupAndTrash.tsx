@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useMemo } from 'react';
 import { ArRecord, DynamicSchema, Lang } from '@/lib/types';
@@ -41,30 +41,30 @@ export default function BackupAndTrash({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-sm font-semibold text-slate-900">
-          {lang === 'VI' ? 'Sao lưu JSON & Thùng rác' : 'Backup JSON & Trash'}
+          {lang === 'vi' ? 'Sao lưu JSON & Thùng rác' : 'Backup JSON & Trash'}
         </h4>
         <button
           type="button"
           onClick={handleExportJson}
           className="rounded-lg border border-slate-900 bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
         >
-          ↓ {lang === 'VI' ? 'Tải Backup JSON' : 'Export Backup JSON'}
+          ↓ {lang === 'vi' ? 'Tải Backup JSON' : 'Export Backup JSON'}
         </button>
       </div>
 
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
         {trashRecords.length === 0 ? (
           <div className="p-8 text-center text-xs text-slate-400">
-            {lang === 'VI' ? 'Thùng rác đang trống.' : 'Trash is empty.'}
+            {lang === 'vi' ? 'Thùng rác đang trống.' : 'Trash is empty.'}
           </div>
         ) : (
           <table className="w-full text-left text-xs">
             <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase text-slate-500">
               <tr>
-                <th className="px-3 py-2">{lang === 'VI' ? 'Bảng' : 'Schema'}</th>
-                <th className="px-3 py-2">{lang === 'VI' ? 'TH' : 'Brand'}</th>
-                <th className="px-3 py-2">{lang === 'VI' ? 'Dữ liệu tóm tắt' : 'Preview'}</th>
-                <th className="px-3 py-2 text-right">{lang === 'VI' ? 'Thao tác' : 'Actions'}</th>
+                <th className="px-3 py-2">{lang === 'vi' ? 'Bảng' : 'Schema'}</th>
+                <th className="px-3 py-2">{lang === 'vi' ? 'TH' : 'Brand'}</th>
+                <th className="px-3 py-2">{lang === 'vi' ? 'Dữ liệu tóm tắt' : 'Preview'}</th>
+                <th className="px-3 py-2 text-right">{lang === 'vi' ? 'Thao tác' : 'Actions'}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -85,14 +85,14 @@ export default function BackupAndTrash({
                           onClick={() => onRestore(rec)}
                           className="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 hover:bg-emerald-100"
                         >
-                          {lang === 'VI' ? 'Khôi phục' : 'Restore'}
+                          {lang === 'vi' ? 'Khôi phục' : 'Restore'}
                         </button>
                         <button
                           type="button"
                           onClick={() => onHardDelete(rec)}
                           className="rounded border border-red-200 bg-white px-2 py-0.5 text-[11px] font-medium text-red-600 hover:bg-red-50"
                         >
-                          {lang === 'VI' ? 'Xóa hẳn' : 'Purge'}
+                          {lang === 'vi' ? 'Xóa hẳn' : 'Purge'}
                         </button>
                       </div>
                     </td>

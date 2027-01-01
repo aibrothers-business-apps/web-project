@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useMemo } from 'react';
 import { ArRecord, DynamicSchema, Lang } from '@/lib/types';
@@ -42,7 +42,7 @@ export default function PlanTab({
   if (planSchemas.length === 0) {
     return (
       <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
-        {lang === 'VI'
+        {lang === 'vi'
           ? 'Chưa có bảng dữ liệu Kế hoạch & Tài chính (KH_).'
           : 'No Plan & Finance schemas found.'}
       </div>
