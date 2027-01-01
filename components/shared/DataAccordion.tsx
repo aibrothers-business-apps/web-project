@@ -1,38 +1,45 @@
-'use client';
+﻿'use client';
 
 import { Lang, SCHEMAS } from '@/lib/schemas';
 import { ArRecord, Profile } from '@/lib/arbiz-utils';
 
 interface DataAccordionProps {
-  keys: string[];
+  keys?: string[];
+  schema?: any;
   lang: Lang;
-  t: Record<string, any>;
+  t?: Record<string, any>;
   records: ArRecord[];
-  brandFilter: string;
-  profile: Profile | null;
-  openKey: string;
-  setOpenKey: (k: string) => void;
-  searchMap: Record<string, string>;
-  setSearchMap: (next: Record<string, string>) => void;
-  getHeaders: (key: string) => Array<{ idx: number; label: string; active: boolean }>;
-  onAddOrEdit: (key: string, rec?: ArRecord) => void;
+  brandFilter?: string;
+  profile?: Profile | null;
+  openKey?: string;
+  setOpenKey?: (k: string) => void;
+  searchMap?: Record<string, string>;
+  setSearchMap?: (next: Record<string, string>) => void;
+  getHeaders?: (key: string) => Array<{ idx: number; label: string; active: boolean }>;
+  onAddOrEdit?: (key: string, rec?: ArRecord) => void;
+  onAdd?: (schema: any) => void;
+  onEdit?: (schema: any, record: any) => void;
+  canCreate?: boolean;
+  canEdit?: boolean;
+  canDelete?: boolean;
+  defaultOpen?: boolean;
   onView: (key: string, data: string[]) => void;
-  onDelete: (rec: ArRecord) => void;
+  onDelete: (rec: any) => void;
 }
 
 export default function DataAccordion({
-  keys,
+  keys = [],
   lang,
-  t,
+  t = {},
   records,
   brandFilter,
   profile,
   openKey,
-  setOpenKey,
-  searchMap,
-  setSearchMap,
-  getHeaders,
-  onAddOrEdit,
+  setOpenKey = () => {},
+  searchMap = {},
+  setSearchMap = () => {},
+  getHeaders = () => [],
+  onAddOrEdit = () => {},
   onView,
   onDelete,
 }: DataAccordionProps) {
